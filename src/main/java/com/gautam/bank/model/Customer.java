@@ -19,6 +19,10 @@ public class Customer {
    @GeneratedValue(strategy = GenerationType.IDENTITY)
    private Long id;
 
+   public Long getId(){
+    return id;
+   }
+
    @NotBlank(message = "First name is required")
    @Column(nullable = false, length = 100)
    private String firstName;
