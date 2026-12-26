@@ -164,3 +164,389 @@
 2026-12-26 12:29:55 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
 2026-12-26 12:29:55 DEBUG [http-nio-8080-exec-1] c.g.bank.service.CustomerService - Customer registration method started
 2026-12-26 12:29:55 INFO  [http-nio-8080-exec-1] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: 1
+2026-12-26 12:44:37 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-26 12:44:37 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-26 12:44:37 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 12:44:37 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 12:44:37 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 12:44:44 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 12:44:44 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 23423 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 12:44:44 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 12:44:44 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 12:44:44 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 12:44:45 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 24 ms. Found 1 JPA repository interface.
+2026-12-26 12:44:45 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 12:44:45 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:934f860d-546c-4c93-93e9-3ba93bafdb60 user=SA
+2026-12-26 12:44:45 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 12:44:45 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 12:44:45 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 12:44:45 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 12:44:45 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:934f860d-546c-4c93-93e9-3ba93bafdb60]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: 934F860D-546C-4C93-93E9-3BA93BAFDB60/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 12:44:45 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 12:44:45 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 12:44:45 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 12:44:46 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 12:44:46 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.734 seconds (process running for 2.264)
+2026-12-26 12:44:46 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 12:44:46 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 12:44:46 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 12:59:57 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 12:59:57 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 24340 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 12:59:57 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 12:59:57 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 12:59:57 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 12:59:57 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 17 ms. Found 1 JPA repository interface.
+2026-12-26 12:59:57 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 12:59:57 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:9f3aa193-68ae-4ea4-9524-a4b0da08d4a8 user=SA
+2026-12-26 12:59:57 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 12:59:57 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 12:59:57 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 12:59:58 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 12:59:58 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:9f3aa193-68ae-4ea4-9524-a4b0da08d4a8]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: 9F3AA193-68AE-4EA4-9524-A4B0DA08D4A8/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 12:59:58 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 12:59:58 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 12:59:58 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 12:59:58 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 12:59:58 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.742 seconds (process running for 2.253)
+2026-12-26 12:59:59 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 12:59:59 INFO  [main] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: null
+2026-12-26 12:59:59 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 12:59:59 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 12:59:59 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 13:00:17 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 13:00:17 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 24616 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 13:00:17 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 13:00:17 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 13:00:17 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 13:00:17 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 16 ms. Found 1 JPA repository interface.
+2026-12-26 13:00:17 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 13:00:17 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:7e8e1a9a-9fc1-463c-b26d-4adf3ebe50b0 user=SA
+2026-12-26 13:00:17 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 13:00:17 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 13:00:17 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 13:00:18 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 13:00:18 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:7e8e1a9a-9fc1-463c-b26d-4adf3ebe50b0]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: 7E8E1A9A-9FC1-463C-B26D-4ADF3EBE50B0/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 13:00:18 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 13:00:18 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:00:18 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 13:00:18 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 13:00:18 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.618 seconds (process running for 2.099)
+2026-12-26 13:00:19 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:00:19 INFO  [main] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: null
+2026-12-26 13:00:19 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:00:19 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 13:00:19 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 13:02:18 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 13:02:18 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 24860 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 13:02:18 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 13:02:18 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 13:02:18 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 13:02:18 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 23 ms. Found 1 JPA repository interface.
+2026-12-26 13:02:18 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 13:02:18 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:a4262e8b-e215-4682-b986-954f90480072 user=SA
+2026-12-26 13:02:18 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 13:02:18 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 13:02:18 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 13:02:19 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 13:02:19 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:a4262e8b-e215-4682-b986-954f90480072]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: A4262E8B-E215-4682-B986-954F90480072/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 13:02:19 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 13:02:19 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:02:19 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 13:02:19 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 13:02:19 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.702 seconds (process running for 2.193)
+2026-12-26 13:02:20 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:02:20 INFO  [main] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: null
+2026-12-26 13:02:20 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:02:20 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 13:02:20 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 13:03:25 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 13:03:25 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 25116 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 13:03:25 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 13:03:25 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 13:03:25 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 13:03:25 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 18 ms. Found 1 JPA repository interface.
+2026-12-26 13:03:25 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 13:03:26 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:1e493e81-f4a3-48cb-8539-27efbcfc5846 user=SA
+2026-12-26 13:03:26 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 13:03:26 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 13:03:26 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 13:03:26 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 13:03:26 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:1e493e81-f4a3-48cb-8539-27efbcfc5846]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: 1E493E81-F4A3-48CB-8539-27EFBCFC5846/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 13:03:26 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 13:03:26 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:03:26 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 13:03:26 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 13:03:26 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.681 seconds (process running for 2.187)
+2026-12-26 13:03:27 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:03:27 INFO  [main] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: null
+2026-12-26 13:03:27 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:03:27 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 13:03:27 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 13:10:27 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 13:10:27 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 25601 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 13:10:27 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 13:10:27 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 13:10:28 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 13:10:28 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 22 ms. Found 1 JPA repository interface.
+2026-12-26 13:10:28 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 13:10:28 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:0ea02edd-9cf5-44b2-aee2-60688c40f33b user=SA
+2026-12-26 13:10:28 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 13:10:28 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 13:10:28 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 13:10:28 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 13:10:28 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:0ea02edd-9cf5-44b2-aee2-60688c40f33b]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: 0EA02EDD-9CF5-44B2-AEE2-60688C40F33B/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 13:10:29 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 13:10:29 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:10:29 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 13:10:29 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 13:10:29 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.657 seconds (process running for 2.162)
+2026-12-26 13:10:29 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:10:29 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:10:29 INFO  [main] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: null
+2026-12-26 13:10:29 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:10:29 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 13:10:29 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 13:14:41 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 13:14:41 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 25996 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 13:14:41 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 13:14:41 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 13:14:41 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 13:14:42 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 17 ms. Found 1 JPA repository interface.
+2026-12-26 13:14:42 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 13:14:42 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:a449d65d-cdd4-4ebf-99df-84f8f0733b76 user=SA
+2026-12-26 13:14:42 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 13:14:42 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 13:14:42 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 13:14:42 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 13:14:42 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:a449d65d-cdd4-4ebf-99df-84f8f0733b76]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: A449D65D-CDD4-4EBF-99DF-84F8F0733B76/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 13:14:42 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 13:14:42 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:14:42 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 13:14:43 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 13:14:43 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.644 seconds (process running for 2.127)
+2026-12-26 13:14:43 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:14:43 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:14:43 INFO  [main] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: null
+2026-12-26 13:14:43 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:14:43 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 13:14:43 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 13:18:05 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 13:18:05 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 26393 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 13:18:05 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 13:18:05 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 13:18:06 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 13:18:06 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 17 ms. Found 1 JPA repository interface.
+2026-12-26 13:18:06 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 13:18:06 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:d500d3b6-1b8b-4ff0-9ebd-c3ffc6386fa9 user=SA
+2026-12-26 13:18:06 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 13:18:06 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 13:18:06 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 13:18:06 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 13:18:06 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:d500d3b6-1b8b-4ff0-9ebd-c3ffc6386fa9]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: D500D3B6-1B8B-4FF0-9EBD-C3FFC6386FA9/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 13:18:06 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 13:18:06 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:18:07 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 13:18:07 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 13:18:07 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.676 seconds (process running for 2.216)
+2026-12-26 13:18:07 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:18:07 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:18:07 INFO  [main] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: null
+2026-12-26 13:18:07 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:18:07 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 13:18:07 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 13:24:19 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 13:24:19 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 26861 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 13:24:19 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 13:24:19 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 13:24:19 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 13:24:19 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 23 ms. Found 1 JPA repository interface.
+2026-12-26 13:24:19 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 13:24:19 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:f1945048-d699-46c8-80bd-f3b45f95955e user=SA
+2026-12-26 13:24:19 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 13:24:19 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 13:24:19 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 13:24:19 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 13:24:19 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:f1945048-d699-46c8-80bd-f3b45f95955e]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: F1945048-D699-46C8-80BD-F3B45F95955E/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 13:24:20 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 13:24:20 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:24:20 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 13:24:20 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 13:24:20 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.721 seconds (process running for 2.211)
+2026-12-26 13:24:20 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:24:20 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:24:20 INFO  [main] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: null
+2026-12-26 13:24:20 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:24:20 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 13:24:20 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 13:32:22 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 13:32:22 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 27496 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 13:32:22 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 13:32:22 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 13:32:22 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 13:32:22 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 17 ms. Found 1 JPA repository interface.
+2026-12-26 13:32:22 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 13:32:22 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:e7931644-d19b-4d96-a7e5-09c20fa2f77e user=SA
+2026-12-26 13:32:22 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 13:32:22 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 13:32:22 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 13:32:23 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 13:32:23 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:e7931644-d19b-4d96-a7e5-09c20fa2f77e]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: E7931644-D19B-4D96-A7E5-09C20FA2F77E/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 13:32:23 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 13:32:23 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:32:23 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 13:32:23 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 13:32:23 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.619 seconds (process running for 2.133)
+2026-12-26 13:32:24 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:32:24 INFO  [main] c.g.bank.service.CustomerService - Customer updated successfully. Customer ID: null
+2026-12-26 13:32:24 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:32:24 INFO  [main] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: null
+2026-12-26 13:32:24 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:32:24 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 13:32:24 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-26 13:34:05 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 13:34:05 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Starting BankManagementSystemApplicationTests using Java 27.0.1.1 with PID 27782 (started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 13:34:05 DEBUG [main] c.g.b.BankManagementSystemApplicationTests - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 13:34:05 INFO  [main] c.g.b.BankManagementSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 13:34:06 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 13:34:06 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 25 ms. Found 1 JPA repository interface.
+2026-12-26 13:34:06 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 13:34:06 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:35fd4845-8d72-4b09-ac12-14e55d3334e1 user=SA
+2026-12-26 13:34:06 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 13:34:06 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 13:34:06 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 13:34:06 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 13:34:06 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:35fd4845-8d72-4b09-ac12-14e55d3334e1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: 35FD4845-8D72-4B09-AC12-14E55D3334E1/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 13:34:07 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 13:34:07 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:34:07 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 13:34:07 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 13:34:07 INFO  [main] c.g.b.BankManagementSystemApplicationTests - Started BankManagementSystemApplicationTests in 1.716 seconds (process running for 2.281)
+2026-12-26 13:34:07 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:34:07 INFO  [main] c.g.bank.service.CustomerService - Customer updated successfully. Customer ID: null
+2026-12-26 13:34:07 DEBUG [main] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 13:34:07 INFO  [main] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: null
+2026-12-26 13:34:07 INFO  [main] c.g.bank.service.CustomerService - Customer deleted successfully. Customer ID: 1
+2026-12-26 13:34:07 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 13:34:07 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-26 13:34:07 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
