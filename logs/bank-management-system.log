@@ -1,0 +1,166 @@
+2026-12-26T12:18:32.743+01:00  INFO 18917 --- [bank-management-system] [main] c.g.b.BankManagementSystemApplication    : Starting BankManagementSystemApplication using Java 27.0.1.1 with PID 18917 (/Users/gautamparmar/Desktop/Java/bank-management-system/target/classes started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26T12:18:32.744+01:00  INFO 18917 --- [bank-management-system] [main] c.g.b.BankManagementSystemApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T12:18:32.995+01:00  INFO 18917 --- [bank-management-system] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T12:18:33.012+01:00  INFO 18917 --- [bank-management-system] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 13 ms. Found 1 JPA repository interface.
+2026-12-26T12:18:33.182+01:00  INFO 18917 --- [bank-management-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-26T12:18:33.188+01:00  INFO 18917 --- [bank-management-system] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-26T12:18:33.188+01:00  INFO 18917 --- [bank-management-system] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-26T12:18:33.208+01:00  INFO 18917 --- [bank-management-system] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 447 ms
+2026-12-26T12:18:33.260+01:00  INFO 18917 --- [bank-management-system] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-26T12:18:33.336+01:00  INFO 18917 --- [bank-management-system] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:002983fc-62be-426e-9a4a-a6cfb42219bb user=SA
+2026-12-26T12:18:33.337+01:00  INFO 18917 --- [bank-management-system] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-26T12:18:33.352+01:00  INFO 18917 --- [bank-management-system] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T12:18:33.381+01:00  INFO 18917 --- [bank-management-system] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26T12:18:33.517+01:00  INFO 18917 --- [bank-management-system] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T12:18:33.548+01:00  INFO 18917 --- [bank-management-system] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:002983fc-62be-426e-9a4a-a6cfb42219bb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: 002983FC-62BE-426E-9A4A-A6CFB42219BB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T12:18:33.894+01:00  INFO 18917 --- [bank-management-system] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T12:18:33.914+01:00  INFO 18917 --- [bank-management-system] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T12:18:33.950+01:00  INFO 18917 --- [bank-management-system] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26T12:18:33.993+01:00  WARN 18917 --- [bank-management-system] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26T12:18:34.104+01:00  INFO 18917 --- [bank-management-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-26T12:18:34.106+01:00  INFO 18917 --- [bank-management-system] [main] c.g.b.BankManagementSystemApplication    : Started BankManagementSystemApplication in 1.517 seconds (process running for 1.652)
+2026-12-26T12:18:43.993+01:00  INFO 18917 --- [bank-management-system] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26T12:18:43.993+01:00  INFO 18917 --- [bank-management-system] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-26T12:18:43.996+01:00  INFO 18917 --- [bank-management-system] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-12-26T12:18:44.099+01:00  INFO 18917 --- [bank-management-system] [http-nio-8080-exec-1] c.gautam.bank.service.CustomerService    : Customer registered successfully. Customer ID: 1
+2026-12-26T12:21:14.276+01:00  INFO 18917 --- [bank-management-system] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-26T12:21:14.291+01:00  INFO 18917 --- [bank-management-system] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-26T12:21:14.295+01:00  INFO 18917 --- [bank-management-system] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T12:21:14.301+01:00  INFO 18917 --- [bank-management-system] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-26T12:21:14.303+01:00  INFO 18917 --- [bank-management-system] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-26T12:21:17.235+01:00  INFO 19632 --- [bank-management-system] [main] c.g.b.BankManagementSystemApplication    : Starting BankManagementSystemApplication using Java 27.0.1.1 with PID 19632 (/Users/gautamparmar/Desktop/Java/bank-management-system/target/classes started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26T12:21:17.236+01:00  INFO 19632 --- [bank-management-system] [main] c.g.b.BankManagementSystemApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T12:21:17.465+01:00  INFO 19632 --- [bank-management-system] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T12:21:17.482+01:00  INFO 19632 --- [bank-management-system] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 13 ms. Found 1 JPA repository interface.
+2026-12-26T12:21:17.636+01:00  INFO 19632 --- [bank-management-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-26T12:21:17.641+01:00  INFO 19632 --- [bank-management-system] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-26T12:21:17.642+01:00  INFO 19632 --- [bank-management-system] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-26T12:21:17.664+01:00  INFO 19632 --- [bank-management-system] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 411 ms
+2026-12-26T12:21:17.722+01:00  INFO 19632 --- [bank-management-system] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-26T12:21:17.791+01:00  INFO 19632 --- [bank-management-system] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:d1907263-e724-43ec-a96f-76a8d3e8fb0b user=SA
+2026-12-26T12:21:17.792+01:00  INFO 19632 --- [bank-management-system] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-26T12:21:17.805+01:00  INFO 19632 --- [bank-management-system] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T12:21:17.831+01:00  INFO 19632 --- [bank-management-system] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26T12:21:17.959+01:00  INFO 19632 --- [bank-management-system] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T12:21:17.988+01:00  INFO 19632 --- [bank-management-system] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:d1907263-e724-43ec-a96f-76a8d3e8fb0b]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: D1907263-E724-43EC-A96F-76A8D3E8FB0B/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T12:21:18.295+01:00  INFO 19632 --- [bank-management-system] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T12:21:18.313+01:00  INFO 19632 --- [bank-management-system] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T12:21:18.347+01:00  INFO 19632 --- [bank-management-system] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26T12:21:18.388+01:00  WARN 19632 --- [bank-management-system] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26T12:21:18.495+01:00  INFO 19632 --- [bank-management-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-26T12:21:18.497+01:00  INFO 19632 --- [bank-management-system] [main] c.g.b.BankManagementSystemApplication    : Started BankManagementSystemApplication in 1.419 seconds (process running for 1.567)
+2026-12-26T12:21:30.203+01:00  INFO 19632 --- [bank-management-system] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26T12:21:30.203+01:00  INFO 19632 --- [bank-management-system] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-26T12:21:30.204+01:00  INFO 19632 --- [bank-management-system] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-26T12:21:30.292+01:00  INFO 19632 --- [bank-management-system] [http-nio-8080-exec-1] c.gautam.bank.service.CustomerService    : Customer registered successfully. Customer ID: 1
+2026-12-26T12:24:11.827+01:00  INFO 19632 --- [bank-management-system] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-26T12:24:11.845+01:00  INFO 19632 --- [bank-management-system] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-26T12:24:11.849+01:00  INFO 19632 --- [bank-management-system] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T12:24:11.854+01:00  INFO 19632 --- [bank-management-system] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-26T12:24:11.855+01:00  INFO 19632 --- [bank-management-system] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-26T12:24:14.859+01:00  INFO 20568 --- [bank-management-system] [main] c.g.b.BankManagementSystemApplication    : Starting BankManagementSystemApplication using Java 27.0.1.1 with PID 20568 (/Users/gautamparmar/Desktop/Java/bank-management-system/target/classes started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26T12:24:14.860+01:00 DEBUG 20568 --- [bank-management-system] [main] c.g.b.BankManagementSystemApplication    : Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26T12:24:14.861+01:00  INFO 20568 --- [bank-management-system] [main] c.g.b.BankManagementSystemApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T12:24:15.068+01:00  INFO 20568 --- [bank-management-system] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T12:24:15.084+01:00  INFO 20568 --- [bank-management-system] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 14 ms. Found 1 JPA repository interface.
+2026-12-26T12:24:15.228+01:00  INFO 20568 --- [bank-management-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-26T12:24:15.233+01:00  INFO 20568 --- [bank-management-system] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-26T12:24:15.233+01:00  INFO 20568 --- [bank-management-system] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-26T12:24:15.252+01:00  INFO 20568 --- [bank-management-system] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 375 ms
+2026-12-26T12:24:15.300+01:00  INFO 20568 --- [bank-management-system] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-26T12:24:15.367+01:00  INFO 20568 --- [bank-management-system] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:5721f33b-b7a7-44a4-b6e4-85ab3a12efb6 user=SA
+2026-12-26T12:24:15.368+01:00  INFO 20568 --- [bank-management-system] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-26T12:24:15.381+01:00  INFO 20568 --- [bank-management-system] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T12:24:15.406+01:00  INFO 20568 --- [bank-management-system] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26T12:24:15.542+01:00  INFO 20568 --- [bank-management-system] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T12:24:15.575+01:00  INFO 20568 --- [bank-management-system] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:5721f33b-b7a7-44a4-b6e4-85ab3a12efb6]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: 5721F33B-B7A7-44A4-B6E4-85AB3A12EFB6/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T12:24:15.874+01:00  INFO 20568 --- [bank-management-system] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T12:24:15.891+01:00  INFO 20568 --- [bank-management-system] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T12:24:15.926+01:00  INFO 20568 --- [bank-management-system] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26T12:24:15.967+01:00  WARN 20568 --- [bank-management-system] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26T12:24:16.075+01:00  INFO 20568 --- [bank-management-system] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-26T12:24:16.077+01:00  INFO 20568 --- [bank-management-system] [main] c.g.b.BankManagementSystemApplication    : Started BankManagementSystemApplication in 1.39 seconds (process running for 1.532)
+2026-12-26T12:24:20.993+01:00  INFO 20568 --- [bank-management-system] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26T12:24:20.993+01:00  INFO 20568 --- [bank-management-system] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-26T12:24:20.994+01:00  INFO 20568 --- [bank-management-system] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-26T12:24:21.063+01:00 DEBUG 20568 --- [bank-management-system] [http-nio-8080-exec-1] c.gautam.bank.service.CustomerService    : Customer registration method started
+2026-12-26T12:24:21.096+01:00  INFO 20568 --- [bank-management-system] [http-nio-8080-exec-1] c.gautam.bank.service.CustomerService    : Customer registered successfully. Customer ID: 1
+2026-12-26T12:28:26.841+01:00  INFO 20568 --- [bank-management-system] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-26T12:28:26.855+01:00  INFO 20568 --- [bank-management-system] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-26T12:28:26.859+01:00  INFO 20568 --- [bank-management-system] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T12:28:26.864+01:00  INFO 20568 --- [bank-management-system] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-26T12:28:26.865+01:00  INFO 20568 --- [bank-management-system] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-26 12:29:06 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-26 12:29:06 INFO  [main] c.g.b.BankManagementSystemApplication - Starting BankManagementSystemApplication using Java 27.0.1.1 with PID 22002 (/Users/gautamparmar/Desktop/Java/bank-management-system/target/classes started by gautamparmar in /Users/gautamparmar/Desktop/Java/bank-management-system)
+2026-12-26 12:29:06 DEBUG [main] c.g.b.BankManagementSystemApplication - Running with Spring Boot v4.2.1, Spring v7.1.1
+2026-12-26 12:29:06 INFO  [main] c.g.b.BankManagementSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-26 12:29:06 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26 12:29:06 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 1 JPA repository interface.
+2026-12-26 12:29:06 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-26 12:29:06 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-26 12:29:06 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-26 12:29:06 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-26 12:29:06 INFO  [main] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 389 ms
+2026-12-26 12:29:06 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-26 12:29:06 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:f31c6e99-335f-4690-a583-72c13e69ca25 user=SA
+2026-12-26 12:29:06 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-26 12:29:06 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26 12:29:06 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26 12:29:06 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26 12:29:06 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:f31c6e99-335f-4690-a583-72c13e69ca25]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: F31C6E99-335F-4690-A583-72C13E69CA25/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26 12:29:07 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26 12:29:07 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26 12:29:07 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26 12:29:07 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-26 12:29:07 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-26 12:29:07 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-26 12:29:07 INFO  [main] c.g.b.BankManagementSystemApplication - Started BankManagementSystemApplication in 1.414 seconds (process running for 1.553)
+2026-12-26 12:29:55 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26 12:29:55 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-26 12:29:55 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-12-26 12:29:55 DEBUG [http-nio-8080-exec-1] c.g.bank.service.CustomerService - Customer registration method started
+2026-12-26 12:29:55 INFO  [http-nio-8080-exec-1] c.g.bank.service.CustomerService - Customer registered successfully. Customer ID: 1

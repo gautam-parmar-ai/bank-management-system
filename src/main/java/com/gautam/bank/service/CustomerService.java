@@ -1,7 +1,8 @@
 package com.gautam.bank.service;
 
 import java.util.List;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.gautam.bank.dto.CustomerRequest;
@@ -19,12 +20,17 @@ public class CustomerService {
     }
     
     public Customer registerCustomer(CustomerRequest request){
+        logger.debug("Customer registration method started");
         Customer customer = new Customer(request.getFirstName(), request.getLastName(), request.getEmail());
         customer.setPhoneNumber(request.getPhoneNumber());
         customer.setAddress(request.getAddress());
         customer.setDateOfBirth(request.getDateOfBirth());
 
-        return customerRepository.save(customer);
+        Customer savedCustomer = customerRepository.save(customer);
+
+        logger.info("Customer registered successfully. Customer ID: {}", savedCustomer.getId());
+
+        return savedCustomer;
     }
 
     public List<Customer> getAllCustomers(){
@@ -49,8 +55,11 @@ public class CustomerService {
             customer.setAddress(request.getAddress());
             customer.setDateOfBirth(request.getDateOfBirth());
 
-            return customerRepository.save(customer);
+            Customer updatedCustomer = customerRepository.save(customer);
+
+            logger.info("Customer updated successfully. Customer ID: {}", updatedCustomer.getId());
             
+            return updatedCustomer;
     }
     
 
@@ -59,5 +68,9 @@ public class CustomerService {
         throw new ResourceNotFoundException("Customer not found with ID: " + id);
     }
     customerRepository.deleteById(id);
+    logger.info("Customer deleted successfully. Customer ID: {}", id);
    }
+
+   private static final Logger logger =
+            LoggerFactory.getLogger(CustomerService.class);
 }
