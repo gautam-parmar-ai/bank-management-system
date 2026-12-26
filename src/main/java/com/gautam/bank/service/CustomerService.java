@@ -1,11 +1,11 @@
 package com.gautam.bank.service;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 import com.gautam.bank.dto.CustomerRequest;
+import com.gautam.bank.exception.ResourceNotFoundException;
 import com.gautam.bank.model.Customer;
 import com.gautam.bank.repository.CustomerRepository;
 
@@ -31,16 +31,16 @@ public class CustomerService {
         return customerRepository.findAll();
     }
 
-    public Optional<Customer> getCustomerById(Long id){
-        return customerRepository.findById(id);
+    public Customer getCustomerById(Long id){
+        return customerRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found with ID: " + id));
+
     }
 
-    public Optional<Customer> updateCustomer(Long id, CustomerRequest request){
+    public Customer updateCustomer(Long id, CustomerRequest request){
 
-        Optional<Customer> existingCustomer = customerRepository.findById(id);
-        if (existingCustomer.isPresent()) {
-
-            Customer customer = existingCustomer.get();
+        Customer customer = customerRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Customer not found with ID: " + id));
+        
 
             customer.setFirstName(request.getFirstName());
             customer.setLastName(request.getLastName());
@@ -49,19 +49,15 @@ public class CustomerService {
             customer.setAddress(request.getAddress());
             customer.setDateOfBirth(request.getDateOfBirth());
 
-            Customer updatedCustomer = customerRepository.save(customer);
-
-            return Optional.of(updatedCustomer);
+            return customerRepository.save(customer);
             
-        }
-        return Optional.empty();
     }
+    
 
-    public boolean deleteCustomer(Long id){
-        if(!customerRepository.existsById(id)){
-            return false;
-        }
-        customerRepository.deleteById(id);
-        return true;
+   public void deleteCustomer(Long id){
+    if(!customerRepository.existsById(id)){
+        throw new ResourceNotFoundException("Customer not found with ID: " + id);
     }
+    customerRepository.deleteById(id);
+   }
 }

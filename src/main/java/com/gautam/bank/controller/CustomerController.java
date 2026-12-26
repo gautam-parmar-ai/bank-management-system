@@ -1,7 +1,6 @@
 package com.gautam.bank.controller;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -50,35 +49,25 @@ public class CustomerController {
     @GetMapping("/api/customers/{id}")
      public ResponseEntity<Customer> getCustomerById(@PathVariable Long id){
 
-        Optional<Customer> customer = customerService.getCustomerById(id);
-        if (customer.isPresent()) {
-            return ResponseEntity.ok(customer.get());
-        }
+        Customer customer = customerService.getCustomerById(id);
 
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(customer);
    }
 
    @PutMapping("api/customers/{id}")
     public ResponseEntity<Customer> updateCustomer(
         @PathVariable Long id,
         @Valid @RequestBody CustomerRequest request){
-            Optional<Customer> updatedCustomer = customerService.updateCustomer(id, request);
-
-            if(updatedCustomer.isPresent()){
-                return ResponseEntity.ok(updatedCustomer.get());
-            }
-            return ResponseEntity.notFound().build();
+           Customer updatedCustomer = customerService.updateCustomer(id, request);
+          
+            return ResponseEntity.ok(updatedCustomer);
 
         }
     
         @DeleteMapping("api/customers/{id}")
         public ResponseEntity<Void> deleteCustomer(@PathVariable Long id){
-            boolean deleted = customerService.deleteCustomer(id);
-
-            if(deleted){
-                return ResponseEntity.noContent().build();
-            }
-            return ResponseEntity.notFound().build();
+            customerService.deleteCustomer(id);
+            return ResponseEntity.noContent().build();
         }
     
     
