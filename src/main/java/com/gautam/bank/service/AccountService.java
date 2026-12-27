@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.gautam.bank.exception.ResourceNotFoundException;
 import com.gautam.bank.model.Account;
+import com.gautam.bank.model.AccountStatus;
 import com.gautam.bank.model.AccountType;
 import com.gautam.bank.model.Customer;
 import com.gautam.bank.repository.AccountRepository;
@@ -81,5 +82,53 @@ public class AccountService {
         }
 
         return accountRepository.findByCustomer_Id(customerId);
+    }
+
+
+    //Freeze an account
+
+    public Account freezeAccount(Long customerId){
+        
+        Account account = getAccountById(customerId);
+
+        if(account.getStatus() != AccountStatus.ACTIVE){
+            throw new IllegalStateException("Only active accounts can be frozen");
+        }
+
+        account.setStatus(AccountStatus.FROZEN);
+        
+        return accountRepository.save(account);
+    }
+
+
+    //Reactivate
+
+    public Account reactivateAccount(Long customerId){
+
+        Account account = getAccountById(customerId);
+
+        if(account.getStatus() != AccountStatus.FROZEN){
+            throw new IllegalStateException("Only Frozen accounts can be reactivated!");
+        } 
+
+        account.setStatus(AccountStatus.ACTIVE);
+
+        return accountRepository.save(account);
+
+    }
+
+    //Close Account
+
+    public Account closeAccount(Long customerId){
+
+        Account account = getAccountById(customerId);
+
+        if(account.getStatus() == AccountStatus.CLOSED){
+            throw new IllegalStateException("Account is already closed");
+        }
+
+        account.setStatus(AccountStatus.CLOSED);
+
+        return accountRepository.save(account);
     }
 }

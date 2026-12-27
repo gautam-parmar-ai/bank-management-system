@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 
 
@@ -59,8 +61,31 @@ public class AccountController {
 
         return ResponseEntity.ok(accounts);
     }
+
+    @PutMapping("api/accounts/{id}/freeze")
+    public ResponseEntity<Account> freezeAccount(@PathVariable Long id){
+
+        Account account = accountService.freezeAccount(id);
+
+        return ResponseEntity.ok(account);
+    }
     
 
+    @PutMapping("api/accounts/{id}/reactivate")
+    public ResponseEntity<Account> reactivateAccount(@PathVariable Long id){
+        
+        Account account = accountService.reactivateAccount(id);
+
+        return ResponseEntity.ok(account);
+    }
+
+    @PutMapping("api/accounts/{id}/close")
+    public ResponseEntity<Account> closeAccount(@PathVariable Long id){
+
+        Account account = accountService.closeAccount(id);
+
+        return ResponseEntity.ok(account);
+    }
     
     
 }
