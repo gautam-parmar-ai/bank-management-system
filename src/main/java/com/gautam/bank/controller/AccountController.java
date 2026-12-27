@@ -8,10 +8,14 @@ import com.gautam.bank.service.AccountService;
 
 import jakarta.validation.Valid;
 
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
 
 
 @RestController
@@ -33,6 +37,29 @@ public class AccountController {
         return ResponseEntity.status(HttpStatus.CREATED).body(account);
 
     }
+
+    @GetMapping("/api/accounts")
+    public ResponseEntity<List<Account>> getAllAccounts(){
+        List<Account> accounts = accountService.getAllAccounts();
+
+        return ResponseEntity.ok(accounts);
+    }
+    
+    @GetMapping("/api/accounts/{id}")
+    public ResponseEntity<Account> getAccountById(@PathVariable Long id){
+        Account account = accountService.getAccountById(id);
+
+        return ResponseEntity.ok(account);
+    }
+
+    @GetMapping("/api/customers/{customerId}/accounts")
+    public ResponseEntity<List<Account>> getAccountByCustomerId(@PathVariable Long customerId){
+
+        List<Account> accounts = accountService.getAccountsByCustomerId(customerId);
+
+        return ResponseEntity.ok(accounts);
+    }
+    
 
     
     

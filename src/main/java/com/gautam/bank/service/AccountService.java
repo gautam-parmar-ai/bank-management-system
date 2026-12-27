@@ -1,5 +1,6 @@
 package com.gautam.bank.service;
 
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.stereotype.Service;
@@ -51,5 +52,34 @@ public class AccountService {
         while(accountRepository.existsByAccountNumber(accountNumber));
         
         return accountNumber;
+    }
+
+
+    //Get all accounts
+
+
+    public List<Account> getAllAccounts(){
+
+        return accountRepository.findAll();
+
+    }
+
+    //Get Account by Id
+
+    public Account getAccountById(Long id){
+        Account account = accountRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("No account exists with this ID: " + id));
+
+        return account;
+    }
+
+    //Get Accounts by Customer Id
+
+    public List<Account> getAccountsByCustomerId(Long customerId){
+
+        if(!customerRepository.existsById(customerId)){
+            throw new ResourceNotFoundException("Customer not found with ID: " + customerId);
+        }
+
+        return accountRepository.findByCustomer_Id(customerId);
     }
 }
