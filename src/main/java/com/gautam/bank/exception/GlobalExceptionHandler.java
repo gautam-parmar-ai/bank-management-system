@@ -53,6 +53,15 @@ public class GlobalExceptionHandler {
 
              return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
         }
+
+        @ExceptionHandler(BusinessRuleException.class)
+        public ResponseEntity<ApiError> handleBusinessRule(
+            BusinessRuleException exception, HttpServletRequest request) {
+
+                ApiError error = new ApiError(HttpStatus.BAD_REQUEST.value(), HttpStatus.BAD_REQUEST.getReasonPhrase(), exception.getMessage(), request.getRequestURI());
+
+                return ResponseEntity.badRequest().body(error);
+        }
         
     private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 

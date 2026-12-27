@@ -5,6 +5,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.stereotype.Service;
 
+import com.gautam.bank.exception.BusinessRuleException;
 import com.gautam.bank.exception.ResourceNotFoundException;
 import com.gautam.bank.model.Account;
 import com.gautam.bank.model.AccountStatus;
@@ -92,7 +93,7 @@ public class AccountService {
         Account account = getAccountById(customerId);
 
         if(account.getStatus() != AccountStatus.ACTIVE){
-            throw new IllegalStateException("Only active accounts can be frozen");
+            throw new BusinessRuleException("Only active accounts can be frozen");
         }
 
         account.setStatus(AccountStatus.FROZEN);
@@ -108,7 +109,7 @@ public class AccountService {
         Account account = getAccountById(customerId);
 
         if(account.getStatus() != AccountStatus.FROZEN){
-            throw new IllegalStateException("Only Frozen accounts can be reactivated!");
+            throw new BusinessRuleException("Only Frozen accounts can be reactivated!");
         } 
 
         account.setStatus(AccountStatus.ACTIVE);
@@ -124,7 +125,7 @@ public class AccountService {
         Account account = getAccountById(customerId);
 
         if(account.getStatus() == AccountStatus.CLOSED){
-            throw new IllegalStateException("Account is already closed");
+            throw new BusinessRuleException("Account is already closed");
         }
 
         account.setStatus(AccountStatus.CLOSED);
