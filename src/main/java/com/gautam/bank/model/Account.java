@@ -106,6 +106,16 @@ public class Account {
         public Customer getCustomer() {
             return customer;
         }
+
+        //Balance Update
+
+        public void deposit(BigDecimal amount){
+            this.balance = this.balance.add(amount);
+        }
+
+        public void withdrawal(BigDecimal amount){
+            this.balance = this.balance.subtract(amount);
+        }
         
     
 
