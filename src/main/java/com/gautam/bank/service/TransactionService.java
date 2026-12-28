@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 
 import org.springframework.stereotype.Service;
 
+import com.gautam.bank.dto.AccountStatementResponse;
 import com.gautam.bank.dto.TransactionResponse;
 import com.gautam.bank.exception.BusinessRuleException;
 import com.gautam.bank.exception.ResourceNotFoundException;
@@ -138,6 +139,19 @@ public class TransactionService {
             transaction.getDestinationBalanceAfter(),
             transaction.getCreatedAt()
         );
+    }
+
+    public AccountStatementResponse getAccountStatement(
+        Long accountId, Pageable pageable
+    ) {
+        Account account = accountRepository.findById(accountId)
+        .orElseThrow( () -> new ResourceNotFoundException("Account not found with ID: " + accountId));
+
+        Page<TransactionResponse> transactions = getAccountTransactions(accountId, pageable);
+
+        String accountHolderName = account.getCustomer().getFirstName() + " " + account.getCustomer().getLastName();
+
+        return new AccountStatementResponse(account.getAccountNumber(), account.getAccountType().name(), accountHolderName, account.getBalance(), transactions.getContent() );
     }
 
 }

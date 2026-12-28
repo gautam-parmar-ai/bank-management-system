@@ -3,6 +3,7 @@ package com.gautam.bank.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.gautam.bank.dto.AccountStatementResponse;
 import com.gautam.bank.dto.MoneyRequest;
 import com.gautam.bank.dto.TransactionResponse;
 import com.gautam.bank.dto.TransferRequest;
@@ -76,6 +77,21 @@ public class TransactionController {
 
             return ResponseEntity.ok(transactions);
         }
+        
+
+        @GetMapping("/account/{accountId}/statement")
+        public ResponseEntity<AccountStatementResponse> getAccountStatment(
+            @PathVariable("accountId") Long accountId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+                Pageable pageable = PageRequest.of(page, size);
+
+                AccountStatementResponse statement = transactionService.getAccountStatement(accountId, pageable);
+
+                return ResponseEntity.ok(statement);
+            }
+        
         
         
             
