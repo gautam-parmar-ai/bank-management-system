@@ -1,10 +1,12 @@
 package com.gautam.bank.service;
 
 import java.math.BigDecimal;
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import org.springframework.stereotype.Service;
 
+import com.gautam.bank.dto.TransactionResponse;
 import com.gautam.bank.exception.BusinessRuleException;
 import com.gautam.bank.exception.ResourceNotFoundException;
 import com.gautam.bank.model.Account;
@@ -13,6 +15,7 @@ import com.gautam.bank.model.Transaction;
 import com.gautam.bank.model.TransactionType;
 import com.gautam.bank.repository.AccountRepository;
 import com.gautam.bank.repository.TransactionRepository;
+
 
 import jakarta.transaction.Transactional;
 
@@ -29,7 +32,7 @@ public class TransactionService {
     }
 
     @Transactional
-    public Transaction deposit(Long accountId, BigDecimal amount)
+    public TransactionResponse deposit(Long accountId, BigDecimal amount)
     {
 
         Account account = accountRepository.findById(accountId)
@@ -46,12 +49,12 @@ public class TransactionService {
 
         account.deposit(amount);
 
-        Transaction transaction = new Transaction(TransactionType.DEPOSIT, amount, null, account);
-        return transactionRepository.save(transaction);
+        Transaction transaction = new Transaction(TransactionType.DEPOSIT, amount, null, account, null, account.getBalance());
+        return mapToResponse(transactionRepository.save(transaction));
     }
 
     @Transactional
-    public Transaction withdraw(Long accountId, BigDecimal amount)
+    public TransactionResponse withdraw(Long accountId, BigDecimal amount)
     {
         Account account = accountRepository.findById(accountId).orElseThrow(() -> new ResourceNotFoundException("Account not found with ID: " + accountId ));
 
@@ -69,14 +72,14 @@ public class TransactionService {
 
         account.withdrawal(amount);
 
-        Transaction transaction = new Transaction(TransactionType.WITHDRAWAL, amount, account, null);
+        Transaction transaction = new Transaction(TransactionType.WITHDRAWAL, amount, account, null, account.getBalance(), null);
 
-        return transactionRepository.save(transaction);
+        return mapToResponse(transactionRepository.save(transaction));
     }
 
 
     @Transactional
-    public Transaction transfer(Long sourceAccountId, Long destinationAccountId, BigDecimal amount){
+    public TransactionResponse transfer(Long sourceAccountId, Long destinationAccountId, BigDecimal amount){
 
         Account sourceAccount = accountRepository.findById(sourceAccountId).orElseThrow(() -> new ResourceNotFoundException("Source account not found with ID: " + sourceAccountId));
 
@@ -101,17 +104,40 @@ public class TransactionService {
         sourceAccount.withdrawal(amount);
         destinationAccount.deposit(amount);
 
-        Transaction transaction = new Transaction(TransactionType.TRANSFER, amount, sourceAccount, destinationAccount);
+        Transaction transaction = new Transaction(TransactionType.TRANSFER, amount, sourceAccount, destinationAccount, sourceAccount.getBalance(), destinationAccount.getBalance());
 
-        return transactionRepository.save(transaction);
+        return mapToResponse(transactionRepository.save(transaction));
     }
 
-    public List<Transaction> getAccountTransactions(Long accountId){
+    public Page<TransactionResponse> getAccountTransactions(Long accountId, Pageable pageable) {
 
-        accountRepository.findById(accountId)
-        .orElseThrow(() -> new ResourceNotFoundException("Account not found with ID: " + accountId));
+    accountRepository.findById(accountId)
+        .orElseThrow(() -> new ResourceNotFoundException(
+            "Account not found with ID: " + accountId
+        ));
 
-        return transactionRepository.findBySourceAccount_IdOrDestinationAccount_Id(accountId, accountId);
+            return transactionRepository
+            .findBySourceAccount_IdOrDestinationAccount_IdOrderByCreatedAtDesc(
+                accountId, accountId, pageable
+            )
+            .map(this::mapToResponse);
+    }
+
+    private TransactionResponse mapToResponse(Transaction transaction) {
+
+        return new TransactionResponse(
+            transaction.getId(),
+            transaction.getTransactionType(),
+            transaction.getAmount(),
+            
+            transaction.getSourceAccount() != null ? transaction.getSourceAccount().getAccountNumber() : null,
+
+            transaction.getDestinationAccount() != null ? transaction.getDestinationAccount().getAccountNumber() : null,
+
+            transaction.getSourceBalanceAfter(),
+            transaction.getDestinationBalanceAfter(),
+            transaction.getCreatedAt()
+        );
     }
 
 }

@@ -48,13 +48,16 @@ public class Transaction {
     protected Transaction() {}
 
     public Transaction(
-        TransactionType transactionType, BigDecimal amount, Account sourceAccount, Account destinationAccount){
+        TransactionType transactionType, BigDecimal amount, Account sourceAccount, Account destinationAccount, BigDecimal sourceBalanceAfter, BigDecimal destinationBalanceAfter){
 
             this.transactionType = transactionType;
             this.amount = amount;
             this.sourceAccount = sourceAccount;
             this.destinationAccount = destinationAccount;
+            this.sourceBalanceAfter = sourceBalanceAfter;
+            this.destinationBalanceAfter = destinationBalanceAfter;
             this.createdAt = LocalDateTime.now();
+
         }
 
         public Long getId(){
@@ -79,4 +82,19 @@ public class Transaction {
         public Account getDestinationAccount() {
             return destinationAccount;
         }
+
+        @Column(precision = 19, scale = 2)
+        private BigDecimal sourceBalanceAfter;
+
+        @Column(precision = 19, scale = 2)
+        private BigDecimal destinationBalanceAfter;
+
+        public BigDecimal getSourceBalanceAfter() {
+             return sourceBalanceAfter;
+        }
+
+        public BigDecimal getDestinationBalanceAfter() {
+             return destinationBalanceAfter;
+        }
+
 }
