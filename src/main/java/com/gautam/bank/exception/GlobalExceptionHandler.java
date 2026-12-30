@@ -48,7 +48,7 @@ public class GlobalExceptionHandler {
         public ResponseEntity<ApiError> handleGeneralException(Exception exception, HttpServletRequest request){
             logger.error("Unexpected error occurred at: {}", request.getRequestURI(), exception);
             ApiError error = new ApiError(HttpStatus.INTERNAL_SERVER_ERROR.value(), HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(),
-                "An unexpected error occured", request.getRequestId()
+                "An unexpected error occured", request.getRequestURI()
                 );
 
              return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
