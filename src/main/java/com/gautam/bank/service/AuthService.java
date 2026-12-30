@@ -15,76 +15,93 @@ import com.gautam.bank.security.JwtService;
 
 @Service
 public class AuthService {
-    
+
     private final AppUserRepository appUserRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
+    private final AuditService auditService;
 
     public AuthService(
-        AppUserRepository appUserRepository,
-        PasswordEncoder passwordEncoder,
-        AuthenticationManager authenticationManager,
-        JwtService jwtService
-    )
-    {
+            AppUserRepository appUserRepository,
+            PasswordEncoder passwordEncoder,
+            AuthenticationManager authenticationManager,
+            JwtService jwtService,
+            AuditService auditService) {
+
         this.appUserRepository = appUserRepository;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
+        this.auditService = auditService;
     }
 
     public void register(RegisterRequest request) {
-        if(appUserRepository.existsByUsername(request.getUsername())){
+
+        if (appUserRepository.existsByUsername(request.getUsername())) {
             throw new IllegalArgumentException("Username already exists");
         }
-        if(appUserRepository.existsByEmail(request.getEmail())){
+
+        if (appUserRepository.existsByEmail(request.getEmail())) {
             throw new IllegalArgumentException("Email already exists");
         }
 
-        String encodedPassword = passwordEncoder.encode(request.getPassword());
+        String encodedPassword =
+                passwordEncoder.encode(request.getPassword());
 
         AppUser appUser = new AppUser(
-            request.getUsername(),
-            request.getEmail(),
-            encodedPassword,
-            UserRole.CUSTOMER
+                request.getUsername(),
+                request.getEmail(),
+                encodedPassword,
+                UserRole.CUSTOMER
         );
 
-        appUserRepository.save(appUser);
+        AppUser savedUser = appUserRepository.save(appUser);
+
+        auditService.logAction(
+                "CUSTOMER_USER_REGISTERED",
+                "Registered user: " + savedUser.getUsername()
+        );
     }
 
-    //REgister Employee
+    public void registerEmployee(RegisterRequest request) {
 
-    public void registerEmployee(RegisterRequest request){
-
-        if(appUserRepository.existsByUsername(request.getUsername())){
+        if (appUserRepository.existsByUsername(request.getUsername())) {
             throw new IllegalArgumentException("Username already exists");
         }
 
-        if(appUserRepository.existsByEmail(request.getEmail())){
+        if (appUserRepository.existsByEmail(request.getEmail())) {
             throw new IllegalArgumentException("Email already exists");
         }
 
-        String encodedPassword = passwordEncoder.encode(request.getPassword());
+        String encodedPassword =
+                passwordEncoder.encode(request.getPassword());
 
         AppUser employee = new AppUser(
-            request.getUsername(),
-            request.getEmail(),
-            encodedPassword,
-            UserRole.EMPLOYEE
+                request.getUsername(),
+                request.getEmail(),
+                encodedPassword,
+                UserRole.EMPLOYEE
         );
 
-        appUserRepository.save(employee);
+        AppUser savedEmployee = appUserRepository.save(employee);
+
+        auditService.logAction(
+                "EMPLOYEE_CREATED",
+                "Created employee: " + savedEmployee.getUsername()
+        );
     }
 
+    public String login(LoginRequest request) {
 
-    private final AuthenticationManager authenticationManager;
-    private final JwtService jwtService;
-    
-    public String login(LoginRequest request){
-        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
+        Authentication authentication =
+                authenticationManager.authenticate(
+                        new UsernamePasswordAuthenticationToken(
+                                request.getUsername(),
+                                request.getPassword()
+                        )
+                );
 
         return jwtService.generateToken(authentication.getName());
     }
-
-
 }
