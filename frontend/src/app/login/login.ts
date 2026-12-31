@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -12,6 +13,7 @@ import { AuthService } from '../auth.service';
 export class Login {
   private readonly formBuilder = inject(FormBuilder);
   private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
   protected readonly message = signal('');
 
   protected readonly form = this.formBuilder.nonNullable.group({
@@ -24,7 +26,7 @@ export class Login {
     this.message.set('Logging in...');
 
     this.authService.login(username, password).subscribe({
-      next: (user) => this.message.set(`Welcome ${user.username}! Your role is ${user.role}`),
+      next: (user) => this.router.navigateByUrl(`/${user.role.toLowerCase()}`),
       error: (error: HttpErrorResponse) => {
         if (error.status === 401) {
           this.message.set('Invalid username or password');

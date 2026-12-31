@@ -1,7 +1,30 @@
 import { Routes } from '@angular/router';
 import { Login } from './login/login';
 
+import { AdminHome } from './admin-home/admin-home';
+import { CustomerHome } from './customer-home/customer-home';
+import { EmployeeHome } from './employee-home/employee-home';
+import { roleGuard } from './role.guard';
+
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login },
+  {
+    path: 'customer',
+    component: CustomerHome,
+    canActivate: [roleGuard],
+    data: { role: 'CUSTOMER' },
+  },
+  {
+    path: 'employee',
+    component: EmployeeHome,
+    canActivate: [roleGuard],
+    data: { role: 'EMPLOYEE' },
+  },
+  {
+    path: 'admin',
+    component: AdminHome,
+    canActivate: [roleGuard],
+    data: { role: 'ADMIN' },
+  },
 ];

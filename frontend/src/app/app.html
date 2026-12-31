@@ -1,4 +1,10 @@
 <h1>{{ title() }}</h1>
 <p>{{ author() }}</p>
 <p>{{ message() }}</p>
+
+@if (authService.currentUser(); as user) {
+  <p>Logged in as {{ user.username }} ({{ user.role }})</p>
+  <button type="button" (click)="authService.logout()">Log out</button>
+}
+
 <router-outlet />
