@@ -1,12 +1,43 @@
-<h2>Log In</h2>
+<main class="page">
+  <section class="brand">
+    <h1>Bank Management System</h1>
+    <p class="tagline">Customers, accounts and transactions in one place.</p>
+    <p class="author">Built by Gautam Parmar</p>
+  </section>
 
-<form [formGroup]="form" (ngSubmit)="login()">
-  <label for="username">Username</label>
-  <input id="username" type="text" formControlName="username" />
+  <section class="panel">
+    <form [formGroup]="form" (ngSubmit)="login()">
+      <h2>Log in</h2>
 
-  <label for="password">Password</label>
-  <input id="password" type="password" formControlName="password" />
+      <mat-form-field appearance="outline">
+        <mat-label>Username</mat-label>
+        <input matInput type="text" formControlName="username" autocomplete="username" />
+      </mat-form-field>
 
-  <button type="submit" [disabled]="form.invalid">Log in</button>
-  <p>{{ message() }}</p>
-</form>
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        <button matButton matSuffix type="button" (click)="togglePassword()">
+          {{ showPassword() ? 'Hide' : 'Show' }}
+        </button>
+      </mat-form-field>
+
+      @if (errorMessage()) {
+        <p class="error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <button matButton="filled" type="submit" [disabled]="form.invalid || loading()">
+        {{ loading() ? 'Logging in...' : 'Log in' }}
+      </button>
+
+      <p class="status" [class.offline]="serverStatus() === 'offline'">
+        Bank server: {{ serverStatus() }}
+      </p>
+    </form>
+  </section>
+</main>

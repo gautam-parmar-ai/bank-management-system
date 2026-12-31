@@ -1,11 +1,15 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { HttpErrorResponse } from '@angular/common/http';
-import { AuthService } from '../auth.service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { AuthService } from '../auth.service';
+import { HealthService } from '../health.service';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
@@ -13,25 +17,43 @@ import { Router } from '@angular/router';
 export class Login {
   private readonly formBuilder = inject(FormBuilder);
   private readonly authService = inject(AuthService);
+  private readonly healthService = inject(HealthService);
   private readonly router = inject(Router);
-  protected readonly message = signal('');
+
+  protected readonly errorMessage = signal('');
+  protected readonly loading = signal(false);
+  protected readonly showPassword = signal(false);
+  protected readonly serverStatus = signal<'checking' | 'online' | 'offline'>('checking');
 
   protected readonly form = this.formBuilder.nonNullable.group({
     username: ['', Validators.required],
     password: ['', Validators.required],
   });
 
+  constructor() {
+    this.healthService.getHealth().subscribe({
+      next: () => this.serverStatus.set('online'),
+      error: () => this.serverStatus.set('offline'),
+    });
+  }
+
+  protected togglePassword() {
+    this.showPassword.set(!this.showPassword());
+  }
+
   protected login() {
     const { username, password } = this.form.getRawValue();
-    this.message.set('Logging in...');
+    this.errorMessage.set('');
+    this.loading.set(true);
 
     this.authService.login(username, password).subscribe({
       next: (user) => this.router.navigateByUrl(`/${user.role.toLowerCase()}`),
       error: (error: HttpErrorResponse) => {
+        this.loading.set(false);
         if (error.status === 401) {
-          this.message.set('Invalid username or password');
+          this.errorMessage.set('Invalid username or password');
         } else {
-          this.message.set('Something went wrong, Is the bank server running?');
+          this.errorMessage.set('Something went wrong. Is the bank server running?');
         }
       },
     });

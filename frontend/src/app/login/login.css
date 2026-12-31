@@ -1,0 +1,113 @@
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+}
+
+/* Left side: fine curved lines, like the pattern on a banknote */
+.brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+  color: white;
+  background:
+    repeating-radial-gradient(
+      circle at 0% 100%,
+      transparent 0 14px,
+      rgb(255 255 255 / 7%) 14px 15px
+    ),
+    repeating-radial-gradient(
+      circle at 100% 0%,
+      transparent 0 14px,
+      rgb(255 255 255 / 7%) 14px 15px
+    ),
+    var(--bank-green);
+}
+
+h1 {
+  max-width: 9em;
+  margin: 0;
+  font:
+    400 clamp(2rem, 4.5vw, 3.5rem) / 1.1 Georgia,
+    serif;
+}
+
+.tagline {
+  max-width: 24em;
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.author {
+  margin: 2.5rem 0 0;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+/* Right side: the form */
+.panel {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: white;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+button[type='submit'] {
+  height: 3rem;
+}
+
+button[matSuffix] {
+  margin-right: 0.5rem;
+}
+
+.error {
+  margin: 0 0 0.5rem;
+  color: #b3261e;
+}
+
+.status {
+  margin: 1rem 0 0;
+  color: #44615a;
+}
+
+.status.offline {
+  color: #b3261e;
+}
+
+/* Phones: brand on top, form below */
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .brand {
+    padding: 2rem 1.5rem;
+  }
+
+  .author {
+    margin-top: 1rem;
+  }
+
+  .panel {
+    place-items: start center;
+    padding: 2rem 1.5rem;
+  }
+}

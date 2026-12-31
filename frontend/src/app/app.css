@@ -1,0 +1,18 @@
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1.5rem;
+  color: white;
+  background: var(--bank-green);
+}
+
+.user {
+  margin-left: auto;
+}
+
+header button {
+  --mat-button-outlined-label-text-color: white;
+  --mat-button-outlined-outline-color: white;
+}
