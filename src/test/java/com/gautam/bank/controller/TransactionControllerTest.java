@@ -23,8 +23,18 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import com.gautam.bank.service.AppUserDetailsService;
+import com.gautam.bank.security.JwtService;
+
 @WebMvcTest(TransactionController.class)
 class TransactionControllerTest {
+
+    @MockitoBean
+    private JwtService jwtService;
+
+    @MockitoBean
+    private AppUserDetailsService appUserDetailsService;
 
     @Autowired
     private MockMvc mockMvc;

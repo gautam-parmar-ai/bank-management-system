@@ -24,11 +24,22 @@ import static org.mockito.Mockito.doThrow;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import com.gautam.bank.security.JwtService;
+import com.gautam.bank.service.AppUserDetailsService;
+
 import com.gautam.bank.dto.CustomerRequest;
 import com.gautam.bank.exception.ResourceNotFoundException;
 
 @WebMvcTest(CustomerController.class)
 public class CustomerControllerTest {
+
+    @MockitoBean
+    private JwtService jwtService;
+
+    @MockitoBean
+    private AppUserDetailsService appUserDetailsService;
+
 
     @MockitoBean
     private CustomerService customerService;
