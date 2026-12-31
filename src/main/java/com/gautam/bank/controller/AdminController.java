@@ -21,6 +21,8 @@ import com.gautam.bank.service.AdminService;
 import com.gautam.bank.service.AuditService;
 import com.gautam.bank.service.AuthService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
@@ -45,8 +47,7 @@ public class AdminController {
     }
 
     @PostMapping("/employees")
-    public ResponseEntity<String> createEmployee(
-            @RequestBody RegisterRequest request) {
+    public ResponseEntity<String> createEmployee( @Valid @RequestBody RegisterRequest request) {
 
         authService.registerEmployee(request);
 

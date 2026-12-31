@@ -46,10 +46,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.Filter;
 
-/**
- * Sends requests through the real security filter chain with real JWTs.
- * Uses an in-memory database, and each test is rolled back afterwards.
- */
+
 @SpringBootTest(properties = {
     "spring.datasource.url=jdbc:h2:mem:securitytestdb",
     "spring.datasource.driver-class-name=org.h2.Driver",
@@ -338,6 +335,29 @@ class SecurityAccessTest {
                                 + " \"password\": \"some-password\"}"))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.message").value("Username already exists"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "        ", "short"})
+    void registrationRejectsWeakPasswords(String password) throws Exception {
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\": \"newuser\", \"email\": \"newuser@example.com\","
+                                + " \"password\": \"" + password + "\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message", containsString("Password")));
+    }
+
+    @Test
+    void adminCannotCreateEmployeeWithBlankPassword() throws Exception {
+        mockMvc.perform(post("/api/admin/employees")
+                        .header("Authorization", bearer("admin"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\": \"newemployee\","
+                                + " \"email\": \"newemployee@example.com\","
+                                + " \"password\": \"\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message", containsString("Password")));
     }
 
     // ---------- Helpers ----------

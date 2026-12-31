@@ -8,6 +8,8 @@ import com.gautam.bank.dto.LoginResponse;
 import com.gautam.bank.dto.RegisterRequest;
 import com.gautam.bank.service.AuthService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,7 +29,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<String> register(
+    public ResponseEntity<String> register(@Valid
         @RequestBody RegisterRequest request)
     {
         authService.register(request);
