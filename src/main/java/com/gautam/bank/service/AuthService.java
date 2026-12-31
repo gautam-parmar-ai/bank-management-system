@@ -7,7 +7,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.gautam.bank.dto.LoginRequest;
+import com.gautam.bank.dto.LoginResponse;
 import com.gautam.bank.dto.RegisterRequest;
+import com.gautam.bank.exception.DuplicateResourceException;
+import com.gautam.bank.exception.ResourceNotFoundException;
 import com.gautam.bank.model.AppUser;
 import com.gautam.bank.model.UserRole;
 import com.gautam.bank.repository.AppUserRepository;
@@ -39,11 +42,11 @@ public class AuthService {
     public void register(RegisterRequest request) {
 
         if (appUserRepository.existsByUsername(request.getUsername())) {
-            throw new IllegalArgumentException("Username already exists");
+            throw new DuplicateResourceException("Username already exists");
         }
 
         if (appUserRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email already exists");
+            throw new DuplicateResourceException("Email already exists");
         }
 
         String encodedPassword =
@@ -67,11 +70,11 @@ public class AuthService {
     public void registerEmployee(RegisterRequest request) {
 
         if (appUserRepository.existsByUsername(request.getUsername())) {
-            throw new IllegalArgumentException("Username already exists");
+            throw new DuplicateResourceException("Username already exists");
         }
 
         if (appUserRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email already exists");
+            throw new DuplicateResourceException("Email already exists");
         }
 
         String encodedPassword =
@@ -92,7 +95,7 @@ public class AuthService {
         );
     }
 
-    public String login(LoginRequest request) {
+    public LoginResponse login(LoginRequest request) {
 
         Authentication authentication =
                 authenticationManager.authenticate(
@@ -102,6 +105,11 @@ public class AuthService {
                         )
                 );
 
-        return jwtService.generateToken(authentication.getName());
+        AppUser appUser = appUserRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        String token = jwtService.generateToken(appUser.getUsername());
+
+        return new LoginResponse(token, appUser.getUsername(), appUser.getRole());
     }
 }

@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.gautam.bank.dto.EmployeeResponse;
 import com.gautam.bank.dto.EmployeeUpdateRequest;
+import com.gautam.bank.exception.DuplicateResourceException;
 import com.gautam.bank.exception.ResourceNotFoundException;
 import com.gautam.bank.model.AppUser;
 import com.gautam.bank.model.UserRole;
@@ -56,7 +57,7 @@ public class AdminService {
             if (!employee.getUsername().equals(request.getUsername())
                     && appUserRepository.existsByUsername(request.getUsername())) {
 
-                throw new IllegalArgumentException("Username already exists");
+                throw new DuplicateResourceException("Username already exists");
             }
 
             employee.setUsername(request.getUsername());
@@ -68,7 +69,7 @@ public class AdminService {
             if (!employee.getEmail().equals(request.getEmail())
                     && appUserRepository.existsByEmail(request.getEmail())) {
 
-                throw new IllegalArgumentException("Email already exists");
+                throw new DuplicateResourceException("Email already exists");
             }
 
             employee.setEmail(request.getEmail());

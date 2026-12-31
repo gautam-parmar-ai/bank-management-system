@@ -19,5 +19,7 @@ public interface AppUserRepository extends JpaRepository<AppUser, Long> {
 
     boolean existsByEmail(String email);
 
+    Optional<AppUser> findByCustomer_Id(Long customerId);
+
     List<AppUser> findByRole(UserRole role);
 }

@@ -26,6 +26,11 @@ public class AppUser {
     @Column(nullable = false)
     private boolean enabled = true;
 
+    // The bank customer this login belongs to. Null for staff and for logins not linked yet.
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id", unique = true)
+    private Customer customer;
+
     public AppUser() {
     }
 
@@ -78,5 +83,13 @@ public class AppUser {
 
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
     }
 }

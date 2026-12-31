@@ -13,17 +13,26 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gautam.bank.dto.CustomerRequest;
+import com.gautam.bank.dto.LinkLoginRequest;
 import com.gautam.bank.model.Customer;
+import com.gautam.bank.service.CustomerLoginService;
 import com.gautam.bank.service.CustomerService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/employee")
 public class EmployeeController {
 
     private final CustomerService customerService;
+    private final CustomerLoginService customerLoginService;
 
-    public EmployeeController(CustomerService customerService) {
+    public EmployeeController(
+            CustomerService customerService,
+            CustomerLoginService customerLoginService) {
+
         this.customerService = customerService;
+        this.customerLoginService = customerLoginService;
     }
 
     @GetMapping("/dashboard")
@@ -52,6 +61,25 @@ public class EmployeeController {
     public ResponseEntity<Void> deleteCustomer(@PathVariable Long id) {
 
         customerService.deleteCustomer(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    // Gives a customer login access to this customer's accounts.
+    @PutMapping("/customers/{id}/login")
+    public ResponseEntity<Void> linkLogin(
+            @PathVariable("id") Long id,
+            @Valid @RequestBody LinkLoginRequest request) {
+
+        customerLoginService.linkLogin(id, request.username());
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/customers/{id}/login")
+    public ResponseEntity<Void> unlinkLogin(@PathVariable("id") Long id) {
+
+        customerLoginService.unlinkLogin(id);
 
         return ResponseEntity.noContent().build();
     }

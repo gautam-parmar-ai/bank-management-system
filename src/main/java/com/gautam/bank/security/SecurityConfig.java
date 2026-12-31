@@ -47,8 +47,13 @@ public class SecurityConfig {
         .requestMatchers("/api/employee/**")
             .hasAnyRole("ADMIN", "EMPLOYEE")
 
+        // Staff only: these endpoints can reach ANY customer's data.
+        .requestMatchers("/api/customers/**", "/api/accounts/**", "/api/transactions/**")
+            .hasAnyRole("ADMIN", "EMPLOYEE")
+
+        // Customers only: these endpoints return only the logged-in customer's own data.
         .requestMatchers("/api/customer/**")
-            .hasAnyRole("ADMIN", "EMPLOYEE", "CUSTOMER")
+            .hasRole("CUSTOMER")
 
             .anyRequest().authenticated());
 

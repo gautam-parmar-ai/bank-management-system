@@ -4,8 +4,11 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -62,7 +65,41 @@ public class GlobalExceptionHandler {
 
                 return ResponseEntity.badRequest().body(error);
         }
-        
+
+        // Same message for every failed login, so it never reveals which usernames exist.
+        @ExceptionHandler({BadCredentialsException.class, DisabledException.class})
+        public ResponseEntity<ApiError> handleFailedLogin(
+            Exception exception, HttpServletRequest request) {
+
+                return buildError(HttpStatus.UNAUTHORIZED, "Invalid username or password", request);
+        }
+
+        @ExceptionHandler(DuplicateResourceException.class)
+        public ResponseEntity<ApiError> handleDuplicateResource(
+            DuplicateResourceException exception, HttpServletRequest request) {
+
+                return buildError(HttpStatus.CONFLICT, exception.getMessage(), request);
+        }
+
+        // The database rejected the change, e.g. a duplicate email or a record still in use.
+        // The details are logged, not returned, because they expose table and column names.
+        @ExceptionHandler(DataIntegrityViolationException.class)
+        public ResponseEntity<ApiError> handleDataConflict(
+            DataIntegrityViolationException exception, HttpServletRequest request) {
+
+                logger.warn("Data conflict at: {}", request.getRequestURI(), exception);
+
+                return buildError(HttpStatus.CONFLICT, "The request conflicts with existing data", request);
+        }
+
+        private ResponseEntity<ApiError> buildError(
+            HttpStatus status, String message, HttpServletRequest request) {
+
+                ApiError error = new ApiError(status.value(), status.getReasonPhrase(), message, request.getRequestURI());
+
+                return ResponseEntity.status(status).body(error);
+        }
+
     private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
 }

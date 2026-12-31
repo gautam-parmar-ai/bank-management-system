@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gautam.bank.dto.LoginRequest;
+import com.gautam.bank.dto.LoginResponse;
 import com.gautam.bank.dto.RegisterRequest;
 import com.gautam.bank.service.AuthService;
 
@@ -34,12 +35,11 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(
+    public ResponseEntity<LoginResponse> login(
         @RequestBody LoginRequest request
     )
     {
-        String token = authService.login(request);
-        return ResponseEntity.ok(token);
+        return ResponseEntity.ok(authService.login(request));
     }
     
 }
