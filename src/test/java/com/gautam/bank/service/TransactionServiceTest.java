@@ -65,7 +65,7 @@ class TransactionServiceTest {
 
         BigDecimal amount = new BigDecimal("500.00");
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(account));
 
         when(account.getStatus())
@@ -100,7 +100,7 @@ class TransactionServiceTest {
     @Test
     void shouldThrowExceptionWhenDepositingIntoNonExistingAccount() {
 
-        when(accountRepository.findById(999L))
+        when(accountRepository.findByIdForUpdate(999L))
                 .thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class,
@@ -113,7 +113,7 @@ class TransactionServiceTest {
     @Test
     void shouldNotAllowDepositIntoInactiveAccount() {
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(account));
 
         when(account.getStatus())
@@ -130,7 +130,7 @@ class TransactionServiceTest {
     @Test
     void shouldNotAllowZeroOrNegativeDeposit() {
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(account));
 
         when(account.getStatus())
@@ -155,7 +155,7 @@ class TransactionServiceTest {
 
         BigDecimal amount = new BigDecimal("200.00");
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(account));
 
         when(account.getStatus())
@@ -192,7 +192,7 @@ class TransactionServiceTest {
     @Test
     void shouldThrowExceptionWhenWithdrawingFromNonExistingAccount() {
 
-        when(accountRepository.findById(999L))
+        when(accountRepository.findByIdForUpdate(999L))
                 .thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class,
@@ -205,7 +205,7 @@ class TransactionServiceTest {
     @Test
     void shouldNotAllowWithdrawalFromInactiveAccount() {
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(account));
 
         when(account.getStatus())
@@ -222,7 +222,7 @@ class TransactionServiceTest {
     @Test
     void shouldNotAllowWithdrawalWhenBalanceIsInsufficient() {
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(account));
 
         when(account.getStatus())
@@ -248,10 +248,10 @@ class TransactionServiceTest {
 
         BigDecimal amount = new BigDecimal("100.00");
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(sourceAccount));
 
-        when(accountRepository.findById(2L))
+        when(accountRepository.findByIdForUpdate(2L))
                 .thenReturn(Optional.of(destinationAccount));
 
         when(sourceAccount.getStatus())
@@ -305,7 +305,7 @@ class TransactionServiceTest {
     @Test
     void shouldThrowExceptionWhenSourceAccountDoesNotExist() {
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class,
@@ -318,10 +318,10 @@ class TransactionServiceTest {
     @Test
     void shouldThrowExceptionWhenDestinationAccountDoesNotExist() {
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(sourceAccount));
 
-        when(accountRepository.findById(2L))
+        when(accountRepository.findByIdForUpdate(2L))
                 .thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class,
@@ -334,7 +334,7 @@ class TransactionServiceTest {
     @Test
     void shouldNotAllowTransferToSameAccount() {
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(sourceAccount));
 
         assertThrows(BusinessRuleException.class,
@@ -347,10 +347,10 @@ class TransactionServiceTest {
     @Test
     void shouldNotAllowTransferWhenAnAccountIsInactive() {
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(sourceAccount));
 
-        when(accountRepository.findById(2L))
+        when(accountRepository.findByIdForUpdate(2L))
                 .thenReturn(Optional.of(destinationAccount));
 
         when(sourceAccount.getStatus())
@@ -371,10 +371,10 @@ class TransactionServiceTest {
     @Test
     void shouldNotAllowTransferWithInsufficientBalance() {
 
-        when(accountRepository.findById(1L))
+        when(accountRepository.findByIdForUpdate(1L))
                 .thenReturn(Optional.of(sourceAccount));
 
-        when(accountRepository.findById(2L))
+        when(accountRepository.findByIdForUpdate(2L))
                 .thenReturn(Optional.of(destinationAccount));
 
         when(sourceAccount.getStatus())

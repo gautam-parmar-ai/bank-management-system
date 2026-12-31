@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.gautam.bank.exception.BusinessRuleException;
 import com.gautam.bank.exception.ResourceNotFoundException;
@@ -86,11 +87,19 @@ public class AccountService {
     }
 
 
+    // Without the lock, saving a new status could overwrite a balance that
+    // a deposit or withdrawal changed at the same moment.
+    private Account lockAccount(Long id){
+        return accountRepository.findByIdForUpdate(id)
+            .orElseThrow(() -> new ResourceNotFoundException("No account exists with this ID: " + id));
+    }
+
     //Freeze an account
 
+    @Transactional
     public Account freezeAccount(Long customerId){
         
-        Account account = getAccountById(customerId);
+        Account account = lockAccount(customerId);
 
         if(account.getStatus() != AccountStatus.ACTIVE){
             throw new BusinessRuleException("Only active accounts can be frozen");
@@ -104,9 +113,10 @@ public class AccountService {
 
     //Reactivate
 
+    @Transactional
     public Account reactivateAccount(Long customerId){
 
-        Account account = getAccountById(customerId);
+        Account account = lockAccount(customerId);
 
         if(account.getStatus() != AccountStatus.FROZEN){
             throw new BusinessRuleException("Only Frozen accounts can be reactivated!");
@@ -120,9 +130,10 @@ public class AccountService {
 
     //Close Account
 
+    @Transactional
     public Account closeAccount(Long customerId){
 
-        Account account = getAccountById(customerId);
+        Account account = lockAccount(customerId);
 
         if(account.getStatus() == AccountStatus.CLOSED){
             throw new BusinessRuleException("Account is already closed");

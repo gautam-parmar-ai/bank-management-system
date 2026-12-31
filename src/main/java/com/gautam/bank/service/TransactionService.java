@@ -36,8 +36,7 @@ public class TransactionService {
     public TransactionResponse deposit(Long accountId, BigDecimal amount)
     {
 
-        Account account = accountRepository.findById(accountId)
-        .orElseThrow(() -> new ResourceNotFoundException("Account not found with ID: " + accountId));
+        Account account = lockAccount(accountId, "Account");
 
         if(account.getStatus() != AccountStatus.ACTIVE){
             throw new BusinessRuleException("Cannot deposit into an inactive account");
@@ -57,7 +56,7 @@ public class TransactionService {
     @Transactional
     public TransactionResponse withdraw(Long accountId, BigDecimal amount)
     {
-        Account account = accountRepository.findById(accountId).orElseThrow(() -> new ResourceNotFoundException("Account not found with ID: " + accountId ));
+        Account account = lockAccount(accountId, "Account");
 
         if(account.getStatus() != AccountStatus.ACTIVE){
             throw new BusinessRuleException("Cannot withdraw from inactive account");
@@ -82,9 +81,18 @@ public class TransactionService {
     @Transactional
     public TransactionResponse transfer(Long sourceAccountId, Long destinationAccountId, BigDecimal amount){
 
-        Account sourceAccount = accountRepository.findById(sourceAccountId).orElseThrow(() -> new ResourceNotFoundException("Source account not found with ID: " + sourceAccountId));
+        Account sourceAccount;
+        Account destinationAccount;
 
-        Account destinationAccount = accountRepository.findById(destinationAccountId).orElseThrow(() -> new ResourceNotFoundException("Destination account not found with ID: " + destinationAccountId));
+        // Always lock the lower ID first. Otherwise two opposite transfers could each
+        // hold one account while waiting for the other (a deadlock).
+        if(sourceAccountId < destinationAccountId){
+            sourceAccount = lockAccount(sourceAccountId, "Source account");
+            destinationAccount = lockAccount(destinationAccountId, "Destination account");
+        } else {
+            destinationAccount = lockAccount(destinationAccountId, "Destination account");
+            sourceAccount = lockAccount(sourceAccountId, "Source account");
+        }
 
         if(sourceAccountId.equals(destinationAccountId)){
             throw new BusinessRuleException("Source and destination accounts cannot be the same");
@@ -108,6 +116,11 @@ public class TransactionService {
         Transaction transaction = new Transaction(TransactionType.TRANSFER, amount, sourceAccount, destinationAccount, sourceAccount.getBalance(), destinationAccount.getBalance());
 
         return mapToResponse(transactionRepository.save(transaction));
+    }
+
+    private Account lockAccount(Long accountId, String label) {
+        return accountRepository.findByIdForUpdate(accountId)
+            .orElseThrow(() -> new ResourceNotFoundException(label + " not found with ID: " + accountId));
     }
 
     public Page<TransactionResponse> getAccountTransactions(Long accountId, Pageable pageable) {
