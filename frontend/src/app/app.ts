@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { HealthService } from './health.service';
+import { Component, inject, signal } from '@angular/core';
 
 @Component({
   imports: [RouterOutlet],
@@ -8,5 +9,17 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('frontend');
+  protected readonly title = signal('Bank Management System');
+
+  protected readonly author = signal('Gautam Parmar');
+
+  private readonly healthService = inject(HealthService);
+  protected readonly message = signal('Connecting...');
+
+  constructor() {
+    this.healthService.getHealth().subscribe({
+      next: (health) => this.message.set(health.message),
+      error: () => this.message.set('Cannot reach the bank server'),
+    });
+  }
 }

@@ -41,7 +41,7 @@ public class SecurityConfig {
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized")
             )
         )
-        .authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/register","/api/auth/login", "/error", "/h2-console/**").permitAll()
+        .authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/register","/api/auth/login", "/error", "/h2-console/**", "/api/health").permitAll()
         .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
         .requestMatchers("/api/employee/**")
