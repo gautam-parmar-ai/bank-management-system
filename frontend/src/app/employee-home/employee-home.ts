@@ -8,9 +8,17 @@ import { Router } from '@angular/router';
 import { AccountService } from '../account.service';
 import { toErrorMessage } from '../api-error';
 import { BankOverview } from '../bank-overview/bank-overview';
+import { Icon } from '../icon/icon';
 
 @Component({
-  imports: [BankOverview, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [
+    Icon,
+    BankOverview,
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   selector: 'app-employee-home',
   styleUrl: '../form-page.css',
   templateUrl: './employee-home.html',

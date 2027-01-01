@@ -8,15 +8,19 @@
       ?
     </p>
     <div class="buttons">
-      <button matButton="filled" type="button" (click)="confirm(order)">Confirm</button>
-      <button matButton="outlined" type="button" (click)="this.order.set(null)">Change</button>
+      <button matButton="filled" type="button" (click)="confirm(order)">
+        <app-icon matButtonIcon name="check" />Confirm
+      </button>
+      <button matButton="outlined" type="button" (click)="this.order.set(null)">
+        <app-icon matButtonIcon name="edit" />Change
+      </button>
     </div>
   </div>
 } @else {
   <form [formGroup]="form" (ngSubmit)="review()">
     @if (action() === 'TRANSFER') {
       <mat-form-field appearance="outline">
-        <mat-label>To account number</mat-label>
+        <mat-label>To account number</mat-label><app-icon matPrefix name="number" />
         <input
           matInput
           type="text"
@@ -29,13 +33,14 @@
     }
 
     <mat-form-field appearance="outline">
-      <mat-label>Amount</mat-label>
+      <mat-label>Amount</mat-label><app-icon matPrefix name="money" />
       <input matInput type="text" inputmode="decimal" formControlName="amount" autocomplete="off" />
       <mat-error>Enter an amount above zero, such as 25.50</mat-error>
     </mat-form-field>
 
     <button matButton="filled" type="submit" [disabled]="form.invalid || saving()">
-      {{ saving() ? 'Working...' : 'Continue' }}
+      {{ saving() ? 'Working...' : 'Continue'
+      }}<app-icon matButtonIcon iconPositionEnd name="next" />
     </button>
   </form>
 }

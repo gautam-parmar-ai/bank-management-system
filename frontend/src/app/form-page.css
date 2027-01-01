@@ -1,14 +1,37 @@
-/* Shared by every page with a title button, a form and messages */
+/* Shared by every page with a title, a form and messages */
 .title-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+h3 app-icon {
+  color: #1f6e5d;
+}
+
+.title-row h3 {
   margin: 0;
 }
 
@@ -17,53 +40,71 @@ form {
   flex-direction: column;
   align-items: stretch;
   gap: 0.75rem;
-  max-width: 400px;
+  box-sizing: border-box;
+  max-width: 26rem;
   margin-bottom: 1.5rem;
   padding: 1.5rem;
-  background: white;
-  border: 1px solid #d5dedb;
-  border-radius: 0.5rem;
+  background: var(--panel);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-panel), var(--edge-light);
 }
 
 .success,
 .error {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
   padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-raised);
 }
 
 .success {
-  color: #0f3d34;
-  background: #e3efeb;
+  color: #0a4a2e;
+  background: linear-gradient(165deg, #e6f6ed, #cbe9d9);
 }
 
 .error {
-  color: #8c1d18;
-  background: #fceeee;
-}
-
-h3 {
-  margin: 0 0 1rem;
-  font-size: 1.125rem;
-  font-weight: 500;
-}
-
-.title-row h3 {
-  margin: 0;
+  color: #7c231c;
+  background: linear-gradient(165deg, #fdf0ee, #f7dcd8);
 }
 
 section {
-  margin-top: 2rem;
+  margin-top: 2.25rem;
+}
+
+.title-row + section,
+h2 + section {
+  margin-top: 1.75rem;
 }
 
 .buttons {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem 0.75rem;
+}
+
+.back {
+  margin: 0 0 1.25rem;
 }
 
 .back a {
-  color: var(--bank-green);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #0d5a49;
+  font-weight: 500;
+}
+
+.holder {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.choices {
+  margin-bottom: 1rem;
 }
 
 /* When printing, leave out everything except the account and its history */
@@ -71,8 +112,4 @@ section {
   .no-print {
     display: none;
   }
-}
-
-.choices {
-  margin-bottom: 1rem;
 }

@@ -1,10 +1,11 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
+import { Icon } from '../icon/icon';
 import { Transaction } from '../transaction.service';
 
 /** The history of one account, with money in and out seen from that account. */
 @Component({
-  imports: [DatePipe, DecimalPipe],
+  imports: [Icon, DatePipe, DecimalPipe],
   selector: 'app-transaction-table',
   styleUrl: '../table.css',
   templateUrl: './transaction-table.html',

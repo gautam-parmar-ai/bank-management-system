@@ -4,10 +4,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Customer, CustomerRequest } from '../customer.service';
+import { Icon } from '../icon/icon';
 
 /** Used to add a customer, and to edit one when `customer` is given. */
 @Component({
-  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [Icon, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
   selector: 'app-customer-form',
   styleUrl: '../form-page.css',
   templateUrl: './customer-form.html',

@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { amountValidator, parseAmount } from '../amount';
+import { Icon } from '../icon/icon';
 
 export type MoneyAction = 'DEPOSIT' | 'WITHDRAWAL' | 'TRANSFER';
 
@@ -25,7 +26,14 @@ const LABELS: Record<MoneyAction, string> = {
  * to the page. Money that has moved can't simply be undone.
  */
 @Component({
-  imports: [DecimalPipe, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [
+    Icon,
+    DecimalPipe,
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   selector: 'app-money-form',
   styleUrls: ['../form-page.css', './money-form.css'],
   templateUrl: './money-form.html',

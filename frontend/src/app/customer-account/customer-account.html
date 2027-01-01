@@ -1,18 +1,20 @@
-<p class="back no-print"><a routerLink="/customer">Back to my accounts</a></p>
+<p class="back no-print">
+  <a routerLink="/customer"><app-icon name="back" />Back to my accounts</a>
+</p>
 
 @if (account(); as account) {
   <app-account-summary [account]="account" />
 
   @if (message()) {
-    <p class="success no-print" role="status">{{ message() }}</p>
+    <p class="success no-print" role="status"><app-icon name="check" />{{ message() }}</p>
   }
   @if (actionError()) {
-    <p class="error no-print" role="alert">{{ actionError() }}</p>
+    <p class="error no-print" role="alert"><app-icon name="alert" />{{ actionError() }}</p>
   }
 
   @if (account.status === 'ACTIVE') {
     <section class="no-print">
-      <h3>Transfer money</h3>
+      <h3><app-icon name="transfer" />Transfer money</h3>
       <app-money-form action="TRANSFER" [saving]="saving()" (confirmed)="transfer($event)" />
     </section>
   }
@@ -20,8 +22,10 @@
   @if (history(); as history) {
     <section>
       <div class="title-row">
-        <h3>Statement</h3>
-        <button class="no-print" matButton="outlined" type="button" (click)="print()">Print</button>
+        <h3><app-icon name="log" />Statement</h3>
+        <button class="no-print" matButton="outlined" type="button" (click)="print()">
+          <app-icon matButtonIcon name="print" />Print
+        </button>
       </div>
       <app-transaction-table
         [transactions]="history.content"

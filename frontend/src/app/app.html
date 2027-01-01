@@ -1,8 +1,10 @@
 @if (authService.currentUser(); as user) {
   <header>
-    <strong>Bank Management System</strong>
-    <span class="user">{{ user.username }} ({{ user.role }})</span>
-    <button matButton="outlined" type="button" (click)="authService.logout()">Log out</button>
+    <strong class="logo"><app-icon name="bank" />Bank Management System</strong>
+    <span class="user"><app-icon name="user" />{{ user.username }} ({{ user.role }})</span>
+    <button matButton="outlined" type="button" (click)="authService.logout()">
+      <app-icon matButtonIcon name="logout" />Log out
+    </button>
   </header>
 }
 
@@ -15,7 +17,7 @@
           routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: item.exact }"
         >
-          {{ item.label }}
+          <app-icon [name]="item.icon" />{{ item.label }}
         </a>
       }
     </nav>

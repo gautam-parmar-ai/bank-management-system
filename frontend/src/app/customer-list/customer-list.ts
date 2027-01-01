@@ -5,10 +5,11 @@ import { RouterLink } from '@angular/router';
 import { toErrorMessage } from '../api-error';
 import { CustomerForm } from '../customer-form/customer-form';
 import { Customer, CustomerRequest, CustomerService } from '../customer.service';
+import { Icon } from '../icon/icon';
 import { PageStatus } from '../page-status/page-status';
 
 @Component({
-  imports: [CustomerForm, PageStatus, RouterLink, MatButtonModule],
+  imports: [Icon, CustomerForm, PageStatus, RouterLink, MatButtonModule],
   selector: 'app-customer-list',
   styleUrls: ['../table.css', '../form-page.css'],
   templateUrl: './customer-list.html',

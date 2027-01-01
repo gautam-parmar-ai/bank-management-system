@@ -1,5 +1,14 @@
-<h2>{{ account().accountType | titlecase }} account {{ account().accountNumber }}</h2>
-<p class="balance">{{ account().balance | number: '1.2-2' }}</p>
-<p class="status" [class.inactive]="account().status !== 'ACTIVE'">
-  {{ account().status | titlecase }}
-</p>
+<div
+  class="bank-card"
+  [class.current]="account().accountType === 'CURRENT'"
+  [class.inactive]="account().status !== 'ACTIVE'"
+>
+  <h2 class="card-top">
+    <app-icon [name]="account().accountType === 'SAVINGS' ? 'savings' : 'card'" />
+    {{ account().accountType | titlecase }} account
+    <app-status-badge [status]="account().status" />
+  </h2>
+  <span class="chip"></span>
+  <p class="balance">{{ account().balance | number: '1.2-2' }}</p>
+  <p class="number">{{ account().accountNumber }}</p>
+</div>

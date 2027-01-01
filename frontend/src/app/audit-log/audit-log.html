@@ -1,5 +1,5 @@
 <div class="title-row">
-  <h2>Audit log</h2>
+  <h2><app-icon class="tile" name="log" />Audit log</h2>
 </div>
 
 <app-page-status [loading]="loading()" [error]="error()" (retry)="load()" />
@@ -17,8 +17,14 @@
       <tbody>
         @for (entry of entries.content; track entry.id) {
           <tr>
-            <td>{{ entry.timestamp | date: 'd MMM y, HH:mm:ss' }}</td>
-            <td>{{ entry.username }}</td>
+            <td>
+              <span class="with-icon"
+                ><app-icon name="clock" />{{ entry.timestamp | date: 'd MMM y, HH:mm:ss' }}</span
+              >
+            </td>
+            <td>
+              <span class="with-icon"><app-icon name="user" />{{ entry.username }}</span>
+            </td>
             <td>{{ entry.description }}</td>
           </tr>
         } @empty {

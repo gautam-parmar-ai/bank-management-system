@@ -11,10 +11,14 @@ import { Account, AccountService, AccountType } from '../account.service';
 import { toErrorMessage } from '../api-error';
 import { CustomerForm } from '../customer-form/customer-form';
 import { Customer, CustomerRequest, CustomerService } from '../customer.service';
+import { Icon } from '../icon/icon';
 import { PageStatus } from '../page-status/page-status';
+import { StatusBadge } from '../status-badge/status-badge';
 
 @Component({
   imports: [
+    Icon,
+    StatusBadge,
     CustomerForm,
     PageStatus,
     ReactiveFormsModule,

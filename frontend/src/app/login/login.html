@@ -3,16 +3,18 @@
     <h2>Log in</h2>
 
     @if (justRegistered) {
-      <p class="success" role="status">Account created. You can log in now.</p>
+      <p class="success" role="status">
+        <app-icon name="check" />Account created. You can log in now.
+      </p>
     }
 
     <mat-form-field appearance="outline">
-      <mat-label>Username</mat-label>
+      <mat-label>Username</mat-label><app-icon matPrefix name="user" />
       <input matInput type="text" formControlName="username" autocomplete="username" />
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Password</mat-label>
+      <mat-label>Password</mat-label><app-icon matPrefix name="password" />
       <input
         matInput
         [type]="showPassword() ? 'text' : 'password'"
@@ -20,21 +22,24 @@
         autocomplete="current-password"
       />
       <button matButton matSuffix type="button" (click)="togglePassword()">
+        <app-icon matButtonIcon [name]="showPassword() ? 'hide' : 'show'" />
         {{ showPassword() ? 'Hide' : 'Show' }}
       </button>
     </mat-form-field>
 
     @if (errorMessage()) {
-      <p class="error" role="alert">{{ errorMessage() }}</p>
+      <p class="error" role="alert"><app-icon name="alert" />{{ errorMessage() }}</p>
     }
 
     <button matButton="filled" type="submit" [disabled]="form.invalid || loading()">
+      <app-icon matButtonIcon name="login" />
       {{ loading() ? 'Logging in...' : 'Log in' }}
     </button>
 
     <p>New here? <a routerLink="/register">Create an account</a></p>
 
     <p class="status" role="status" [class.offline]="serverStatus() === 'offline'">
+      <app-icon name="server" />
       @switch (serverStatus()) {
         @case ('checking') {
           Connecting to the bank server. After a quiet period, this can take up to 30 seconds.

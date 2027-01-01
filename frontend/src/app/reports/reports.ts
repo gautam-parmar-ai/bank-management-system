@@ -7,11 +7,14 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { forkJoin } from 'rxjs';
 import { toErrorMessage } from '../api-error';
+import { Icon } from '../icon/icon';
+import { IconName } from '../icon/icons';
 import { Page } from '../page';
 import { PageStatus } from '../page-status/page-status';
 import { Pager } from '../pager/pager';
 import { BalanceReport, ReportService, Statistics } from '../report.service';
-import { Transaction } from '../transaction.service';
+import { StatusBadge } from '../status-badge/status-badge';
+import { Transaction, TransactionType } from '../transaction.service';
 
 interface Report {
   from: string;
@@ -23,6 +26,8 @@ interface Report {
 
 @Component({
   imports: [
+    Icon,
+    StatusBadge,
     PageStatus,
     Pager,
     ReactiveFormsModule,
@@ -39,6 +44,12 @@ interface Report {
 })
 export class Reports {
   private readonly reportService = inject(ReportService);
+
+  protected readonly transactionIcons: Record<TransactionType, IconName> = {
+    DEPOSIT: 'money-in',
+    WITHDRAWAL: 'money-out',
+    TRANSFER: 'transfer',
+  };
 
   protected readonly report = signal<Report | null>(null);
   protected readonly loading = signal(false);

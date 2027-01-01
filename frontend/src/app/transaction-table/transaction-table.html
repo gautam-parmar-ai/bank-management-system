@@ -12,7 +12,14 @@
       @for (row of rows(); track row.id) {
         <tr>
           <td>{{ row.date | date: 'd MMM y, HH:mm' }}</td>
-          <td>{{ row.description }}</td>
+          <td>
+            <span class="with-icon"
+              ><app-icon
+                [name]="row.moneyOut ? 'money-out' : 'money-in'"
+                [class.money-out]="row.moneyOut"
+              />{{ row.description }}</span
+            >
+          </td>
           <td class="amount" [class.money-in]="!row.moneyOut">
             {{ row.moneyOut ? '−' : '+' }}{{ row.amount | number: '1.2-2' }}
           </td>

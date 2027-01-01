@@ -1,0 +1,90 @@
+/* An account drawn as a bank card */
+.bank-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  min-height: 13.5rem;
+  padding: 1.375rem 1.5rem;
+  color: white;
+  text-decoration: none;
+  background: var(--banknote-lines), linear-gradient(140deg, #3a9580, #14594b 42%, #092c25);
+  border-radius: 1.125rem;
+  box-shadow:
+    0 2px 4px rgb(6 32 27 / 25%),
+    0 26px 40px -18px rgb(6 32 27 / 65%),
+    var(--edge-dark);
+}
+
+.bank-card.current {
+  background: var(--banknote-lines), linear-gradient(140deg, #4488a3, #1b4d69 42%, #0b2639);
+}
+
+/* Frozen and closed accounts lose their colour */
+.bank-card.inactive {
+  background: var(--banknote-lines), linear-gradient(140deg, #76858a, #465357 42%, #252e31);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.card-top app-status-badge {
+  margin-left: auto;
+}
+
+.chip {
+  width: 2.5rem;
+  height: 1.875rem;
+  margin: 1.25rem 0 auto;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 32%,
+      #8d6f2c 32% 35%,
+      transparent 35% 65%,
+      #8d6f2c 65% 68%,
+      transparent 68%
+    ),
+    linear-gradient(transparent 47%, #8d6f2c 47% 52%, transparent 52%),
+    linear-gradient(140deg, #f3dfa6, #cfa852 55%, #a88236);
+  border-radius: 0.4375rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+}
+
+.balance {
+  margin: 1rem 0 0;
+  font-size: 2rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.number {
+  margin: 0.25rem 0 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+@media print {
+  .bank-card,
+  .bank-card.current,
+  .bank-card.inactive {
+    min-height: 0;
+    padding: 0;
+    color: black;
+    background: none;
+    box-shadow: none;
+  }
+
+  .chip {
+    display: none;
+  }
+}

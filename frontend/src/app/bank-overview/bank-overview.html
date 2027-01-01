@@ -3,23 +3,23 @@
 @if (report(); as report) {
   <dl>
     <div>
-      <dt>Total balance</dt>
+      <dt><app-icon name="money" />Total balance</dt>
       <dd>{{ report.totalBalance | number: '1.2-2' }}</dd>
     </div>
     <div>
-      <dt>Accounts</dt>
+      <dt><app-icon name="wallet" />Accounts</dt>
       <dd>{{ report.totalAccounts }}</dd>
     </div>
     <div>
-      <dt>Active</dt>
+      <dt><app-icon name="check" />Active</dt>
       <dd>{{ report.activeAccounts }}</dd>
     </div>
     <div>
-      <dt>Frozen</dt>
+      <dt><app-icon name="freeze" />Frozen</dt>
       <dd>{{ report.frozenAccounts }}</dd>
     </div>
     <div>
-      <dt>Closed</dt>
+      <dt><app-icon name="lock" />Closed</dt>
       <dd>{{ report.closedAccounts }}</dd>
     </div>
   </dl>

@@ -6,10 +6,20 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { toErrorMessage } from '../api-error';
 import { Employee, EmployeeService } from '../employee.service';
+import { Icon } from '../icon/icon';
 import { PageStatus } from '../page-status/page-status';
+import { StatusBadge } from '../status-badge/status-badge';
 
 @Component({
-  imports: [PageStatus, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [
+    Icon,
+    StatusBadge,
+    PageStatus,
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   selector: 'app-employee-list',
   styleUrls: ['../table.css', '../form-page.css'],
   templateUrl: './employee-list.html',

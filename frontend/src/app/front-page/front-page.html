@@ -1,14 +1,30 @@
 <main class="page">
   <section class="brand">
+    <app-icon class="tile" name="bank" />
     <h1>Bank Management System</h1>
     <p class="tagline">Customers, accounts and transactions in one place.</p>
-    <p class="author">Built by Gautam Parmar</p>
+
+    <div class="cards" aria-hidden="true">
+      <div class="bank-card current">
+        <span class="card-top"><app-icon name="card" />Current account</span>
+        <span class="chip"></span>
+      </div>
+      <div class="bank-card">
+        <span class="card-top"><app-icon name="savings" />Savings account</span>
+        <span class="chip"></span>
+      </div>
+    </div>
+
     <p class="notice">
+      <app-icon name="info" />
       This is a demo project, not a real bank. Please don't enter real personal details.
     </p>
+    <p class="author">Built by Gautam Parmar</p>
   </section>
 
   <section class="panel">
-    <ng-content />
+    <div class="glass">
+      <ng-content />
+    </div>
   </section>
 </main>

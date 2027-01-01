@@ -1,9 +1,10 @@
-<h2>My accounts</h2>
+<h2><app-icon class="tile" name="wallet" />My accounts</h2>
 
 <app-page-status [loading]="loading()" [error]="error()" (retry)="load()" />
 
 @if (notLinked()) {
   <p>
+    <app-icon name="info" />
     Your login isn't connected to a bank account yet. Visit a branch with your ID, and an employee
     will connect it for you.
   </p>
@@ -11,13 +12,23 @@
   <ul>
     @for (account of accounts(); track account.id) {
       <li>
-        <a [routerLink]="['/customer/accounts', account.id]">
-          <span>{{ account.accountType | titlecase }} account</span>
-          <span class="number">{{ account.accountNumber }}</span>
+        <a
+          class="bank-card"
+          [class.current]="account.accountType === 'CURRENT'"
+          [class.inactive]="account.status !== 'ACTIVE'"
+          [routerLink]="['/customer/accounts', account.id]"
+        >
+          <span class="card-top">
+            <app-icon [name]="account.accountType === 'SAVINGS' ? 'savings' : 'card'" />
+            {{ account.accountType | titlecase }} account
+            <app-status-badge [status]="account.status" />
+          </span>
+          <span class="chip"></span>
           <span class="balance">{{ account.balance | number: '1.2-2' }}</span>
-          @if (account.status !== 'ACTIVE') {
-            <span class="inactive">{{ account.status | titlecase }}</span>
-          }
+          <span class="number">
+            {{ account.accountNumber }}
+            <span class="open">Open <app-icon name="next" /></span>
+          </span>
         </a>
       </li>
     } @empty {

@@ -6,6 +6,8 @@ import { forkJoin } from 'rxjs';
 import { AccountSummary } from '../account-summary/account-summary';
 import { AccountService, AccountWithCustomer, StatusAction } from '../account.service';
 import { toErrorMessage } from '../api-error';
+import { Icon } from '../icon/icon';
+import { IconName } from '../icon/icons';
 import { MoneyAction, MoneyForm, MoneyOrder } from '../money-form/money-form';
 import { Page } from '../page';
 import { PageStatus } from '../page-status/page-status';
@@ -15,6 +17,7 @@ import { Transaction, TransactionService } from '../transaction.service';
 
 @Component({
   imports: [
+    Icon,
     AccountSummary,
     MoneyForm,
     PageStatus,
@@ -38,10 +41,10 @@ export class EmployeeAccount {
   protected readonly loading = signal(false);
   protected readonly error = signal('');
 
-  protected readonly moneyActions: { action: MoneyAction; label: string }[] = [
-    { action: 'DEPOSIT', label: 'Deposit' },
-    { action: 'WITHDRAWAL', label: 'Withdraw' },
-    { action: 'TRANSFER', label: 'Transfer' },
+  protected readonly moneyActions: { action: MoneyAction; label: string; icon: IconName }[] = [
+    { action: 'DEPOSIT', label: 'Deposit', icon: 'money-in' },
+    { action: 'WITHDRAWAL', label: 'Withdraw', icon: 'money-out' },
+    { action: 'TRANSFER', label: 'Transfer', icon: 'transfer' },
   ];
   protected readonly moneyAction = signal<MoneyAction>('DEPOSIT');
   /** Closing can't be undone, so it needs a second click. */

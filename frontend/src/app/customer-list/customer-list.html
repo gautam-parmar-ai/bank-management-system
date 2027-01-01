@@ -1,6 +1,7 @@
 <div class="title-row">
-  <h2>Customers</h2>
+  <h2><app-icon class="tile" name="users" />Customers</h2>
   <button [matButton]="showForm() ? 'outlined' : 'filled'" type="button" (click)="toggleForm()">
+    <app-icon matButtonIcon [name]="showForm() ? 'close' : 'add-user'" />
     {{ showForm() ? 'Cancel' : 'Add customer' }}
   </button>
 </div>
@@ -10,10 +11,10 @@
 }
 
 @if (message()) {
-  <p class="success" role="status">{{ message() }}</p>
+  <p class="success" role="status"><app-icon name="check" />{{ message() }}</p>
 }
 @if (actionError()) {
-  <p class="error" role="alert">{{ actionError() }}</p>
+  <p class="error" role="alert"><app-icon name="alert" />{{ actionError() }}</p>
 }
 
 <app-page-status [loading]="loading()" [error]="error()" (retry)="loadCustomers()" />
@@ -35,9 +36,11 @@
           <tr>
             <td>{{ customer.id }}</td>
             <td>
-              <a [routerLink]="['/employee/customers', customer.id]">
-                {{ customer.firstName }} {{ customer.lastName }}
-              </a>
+              <span class="with-icon"
+                ><app-icon name="user" /><a [routerLink]="['/employee/customers', customer.id]">
+                  {{ customer.firstName }} {{ customer.lastName }}
+                </a></span
+              >
             </td>
             <td>{{ customer.email }}</td>
             <td>{{ customer.phoneNumber }}</td>

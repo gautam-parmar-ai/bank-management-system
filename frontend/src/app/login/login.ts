@@ -10,9 +10,11 @@ import { toErrorMessage } from '../api-error';
 import { AuthService } from '../auth.service';
 import { FrontPage } from '../front-page/front-page';
 import { HealthService } from '../health.service';
+import { Icon } from '../icon/icon';
 
 @Component({
   imports: [
+    Icon,
     FrontPage,
     ReactiveFormsModule,
     RouterLink,

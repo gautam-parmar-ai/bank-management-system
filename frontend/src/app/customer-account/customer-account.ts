@@ -7,6 +7,7 @@ import { AccountSummary } from '../account-summary/account-summary';
 import { Account } from '../account.service';
 import { toErrorMessage } from '../api-error';
 import { CustomerPortalService } from '../customer-portal.service';
+import { Icon } from '../icon/icon';
 import { MoneyForm, MoneyOrder } from '../money-form/money-form';
 import { Page } from '../page';
 import { PageStatus } from '../page-status/page-status';
@@ -16,6 +17,7 @@ import { Transaction } from '../transaction.service';
 
 @Component({
   imports: [
+    Icon,
     AccountSummary,
     MoneyForm,
     PageStatus,

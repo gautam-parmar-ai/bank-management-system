@@ -4,12 +4,14 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Account } from '../account.service';
 import { CustomerPortalService } from '../customer-portal.service';
+import { Icon } from '../icon/icon';
 import { PageStatus } from '../page-status/page-status';
+import { StatusBadge } from '../status-badge/status-badge';
 
 @Component({
-  imports: [PageStatus, RouterLink, DecimalPipe, TitleCasePipe],
+  imports: [Icon, StatusBadge, PageStatus, RouterLink, DecimalPipe, TitleCasePipe],
   selector: 'app-customer-home',
-  styleUrl: './customer-home.css',
+  styleUrls: ['../bank-card.css', './customer-home.css'],
   templateUrl: './customer-home.html',
 })
 export class CustomerHome {

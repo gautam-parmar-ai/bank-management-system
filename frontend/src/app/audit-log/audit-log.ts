@@ -1,12 +1,13 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { AuditEntry, AuditLogService } from '../audit-log.service';
+import { Icon } from '../icon/icon';
 import { Page } from '../page';
 import { PageStatus } from '../page-status/page-status';
 import { Pager } from '../pager/pager';
 
 @Component({
-  imports: [PageStatus, Pager, DatePipe],
+  imports: [Icon, PageStatus, Pager, DatePipe],
   selector: 'app-audit-log',
   styleUrls: ['../table.css', '../form-page.css'],
   templateUrl: './audit-log.html',

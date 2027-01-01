@@ -8,9 +8,11 @@ import { Router, RouterLink } from '@angular/router';
 import { toErrorMessage } from '../api-error';
 import { AuthService } from '../auth.service';
 import { FrontPage } from '../front-page/front-page';
+import { Icon } from '../icon/icon';
 
 @Component({
   imports: [
+    Icon,
     FrontPage,
     ReactiveFormsModule,
     RouterLink,

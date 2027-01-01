@@ -3,7 +3,7 @@
   align-items: flex-start;
   gap: 0.5rem 1rem;
   max-width: none;
-  margin: 1rem 0 0;
+  margin: 1.5rem 0 0;
   padding-bottom: 0.5rem;
 }
 
@@ -12,5 +12,9 @@
 }
 
 tfoot tr {
-  border-top: 2px solid #d5dedb;
+  border-top: 2px solid var(--line);
+}
+
+tfoot td {
+  font-weight: 600;
 }

@@ -1,14 +1,17 @@
 .confirm {
-  max-width: 400px;
+  box-sizing: border-box;
+  max-width: 26rem;
   margin-bottom: 1.5rem;
   padding: 1.5rem;
-  background: white;
-  border: 2px solid var(--bank-green);
-  border-radius: 0.5rem;
+  background: var(--panel);
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 0 0 2px var(--bank-green),
+    0 24px 44px -18px rgb(6 32 27 / 50%);
 }
 
 .confirm p {
-  margin: 0 0 1rem;
-  font-size: 1rem;
+  margin: 0 0 1.25rem;
+  font-size: 1.125rem;
   line-height: 1.5;
 }

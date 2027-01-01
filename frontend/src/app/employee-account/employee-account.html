@@ -1,23 +1,27 @@
 @if (account(); as account) {
   <p class="back no-print">
-    <a [routerLink]="['/employee/customers', account.customer.id]">
-      Back to {{ account.customer.firstName }} {{ account.customer.lastName }}
+    <a [routerLink]="['/employee/customers', account.customer.id]"
+      ><app-icon name="back" /> Back to {{ account.customer.firstName }}
+      {{ account.customer.lastName }}
     </a>
   </p>
 
   <app-account-summary [account]="account" />
-  <p>Account holder: {{ account.customer.firstName }} {{ account.customer.lastName }}</p>
+  <p class="holder">
+    <app-icon name="user" />Account holder: {{ account.customer.firstName }}
+    {{ account.customer.lastName }}
+  </p>
 
   @if (message()) {
-    <p class="success no-print" role="status">{{ message() }}</p>
+    <p class="success no-print" role="status"><app-icon name="check" />{{ message() }}</p>
   }
   @if (actionError()) {
-    <p class="error no-print" role="alert">{{ actionError() }}</p>
+    <p class="error no-print" role="alert"><app-icon name="alert" />{{ actionError() }}</p>
   }
 
   @if (account.status === 'ACTIVE') {
     <section class="no-print">
-      <h3>Move money</h3>
+      <h3><app-icon name="transfer" />Move money</h3>
       <div class="buttons choices">
         @for (choice of moneyActions; track choice.action) {
           <button
@@ -26,6 +30,7 @@
             [attr.aria-pressed]="moneyAction() === choice.action"
             (click)="chooseAction(choice.action)"
           >
+            <app-icon matButtonIcon [name]="choice.icon" />
             {{ choice.label }}
           </button>
         }
@@ -40,14 +45,16 @@
 
   @if (account.status !== 'CLOSED') {
     <section class="no-print">
-      <h3>Account status</h3>
+      <h3><app-icon name="lock" />Account status</h3>
       @if (confirmingClose()) {
         <p>Close this account? This can't be undone.</p>
         <div class="buttons">
           <button matButton="filled" type="button" (click)="changeStatus('close')">
+            <app-icon matButtonIcon name="lock" />
             Yes, close it
           </button>
           <button matButton="outlined" type="button" (click)="confirmingClose.set(false)">
+            <app-icon matButtonIcon name="back" />
             Keep it open
           </button>
         </div>
@@ -60,6 +67,7 @@
               [disabled]="saving()"
               (click)="changeStatus('freeze')"
             >
+              <app-icon matButtonIcon name="freeze" />
               Freeze
             </button>
           } @else {
@@ -69,6 +77,7 @@
               [disabled]="saving()"
               (click)="changeStatus('reactivate')"
             >
+              <app-icon matButtonIcon name="refresh" />
               Reactivate
             </button>
           }
@@ -78,6 +87,7 @@
             [disabled]="saving()"
             (click)="confirmingClose.set(true)"
           >
+            <app-icon matButtonIcon name="lock" />
             Close account
           </button>
         </div>
@@ -88,8 +98,10 @@
   @if (history(); as history) {
     <section>
       <div class="title-row">
-        <h3>Statement</h3>
-        <button class="no-print" matButton="outlined" type="button" (click)="print()">Print</button>
+        <h3><app-icon name="log" />Statement</h3>
+        <button class="no-print" matButton="outlined" type="button" (click)="print()">
+          <app-icon matButtonIcon name="print" />Print
+        </button>
       </div>
       <app-transaction-table
         [transactions]="history.content"

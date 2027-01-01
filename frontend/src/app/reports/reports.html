@@ -1,15 +1,16 @@
-<h2>Reports</h2>
+<h2><app-icon class="tile" name="chart" />Reports</h2>
 
 <form class="period" [formGroup]="form" (ngSubmit)="load()">
   <mat-form-field appearance="outline">
-    <mat-label>From</mat-label>
+    <mat-label>From</mat-label><app-icon matPrefix name="calendar" />
     <input matInput type="date" formControlName="from" />
   </mat-form-field>
   <mat-form-field appearance="outline">
-    <mat-label>To</mat-label>
+    <mat-label>To</mat-label><app-icon matPrefix name="calendar" />
     <input matInput type="date" formControlName="to" />
   </mat-form-field>
   <button matButton="filled" type="submit" [disabled]="form.invalid || loading()">
+    <app-icon matButtonIcon name="search" />
     Show report
   </button>
 </form>
@@ -19,25 +20,26 @@
 @if (report(); as report) {
   <section>
     <h3>
+      <app-icon name="transfer" />
       Money moved from {{ report.from | date: 'd MMM y' }} to {{ report.to | date: 'd MMM y' }}
     </h3>
     <dl>
       <div>
-        <dt>Deposits</dt>
+        <dt><app-icon name="money-in" />Deposits</dt>
         <dd>
           {{ report.statistics.totalDeposits | number: '1.2-2' }}
           <small>Count: {{ report.statistics.depositCount }}</small>
         </dd>
       </div>
       <div>
-        <dt>Withdrawals</dt>
+        <dt><app-icon name="money-out" />Withdrawals</dt>
         <dd>
           {{ report.statistics.totalWithdrawals | number: '1.2-2' }}
           <small>Count: {{ report.statistics.withdrawalCount }}</small>
         </dd>
       </div>
       <div>
-        <dt>Transfers</dt>
+        <dt><app-icon name="transfer" />Transfers</dt>
         <dd>
           {{ report.statistics.totalTransfers | number: '1.2-2' }}
           <small>Count: {{ report.statistics.transferCount }}</small>
@@ -47,7 +49,7 @@
   </section>
 
   <section>
-    <h3>Transactions</h3>
+    <h3><app-icon name="transfer" />Transactions</h3>
     <div class="table-wrapper">
       <table>
         <thead>
@@ -63,7 +65,13 @@
           @for (transaction of report.transactions.content; track transaction.transactionId) {
             <tr>
               <td>{{ transaction.createdAt | date: 'd MMM y, HH:mm' }}</td>
-              <td>{{ transaction.transactionType | titlecase }}</td>
+              <td>
+                <span class="with-icon"
+                  ><app-icon [name]="transactionIcons[transaction.transactionType]" />{{
+                    transaction.transactionType | titlecase
+                  }}</span
+                >
+              </td>
               <td>{{ transaction.sourceAccountNumber || '–' }}</td>
               <td>{{ transaction.destinationAccountNumber || '–' }}</td>
               <td class="amount">{{ transaction.amount | number: '1.2-2' }}</td>
@@ -80,7 +88,7 @@
   </section>
 
   <section>
-    <h3>Account balances now</h3>
+    <h3><app-icon name="wallet" />Account balances now</h3>
     <div class="table-wrapper">
       <table>
         <thead>
@@ -95,8 +103,14 @@
           @for (account of report.balances.accounts; track account.accountId) {
             <tr>
               <td>{{ account.accountNumber }}</td>
-              <td>{{ account.accountType | titlecase }}</td>
-              <td>{{ account.status | titlecase }}</td>
+              <td>
+                <span class="with-icon"
+                  ><app-icon [name]="account.accountType === 'SAVINGS' ? 'savings' : 'card'" />{{
+                    account.accountType | titlecase
+                  }}</span
+                >
+              </td>
+              <td><app-status-badge [status]="account.status" /></td>
               <td class="amount">{{ account.balance | number: '1.2-2' }}</td>
             </tr>
           } @empty {

@@ -6,6 +6,7 @@
       [disabled]="page().number === 0"
       (click)="pageChange.emit(page().number - 1)"
     >
+      <app-icon matButtonIcon name="previous" />
       Previous
     </button>
     <span>Page {{ page().number + 1 }} of {{ page().totalPages }}</span>
@@ -16,6 +17,7 @@
       (click)="pageChange.emit(page().number + 1)"
     >
       Next
+      <app-icon matButtonIcon iconPositionEnd name="next" />
     </button>
   </nav>
 }

@@ -17,17 +17,15 @@ describe('CustomerHome', () => {
   });
 
   it("shows the customer's accounts", async () => {
-    http
-      .expectOne('/api/customer/accounts')
-      .flush([
-        {
-          id: 7,
-          accountNumber: '1000000007',
-          accountType: 'SAVINGS',
-          balance: 1234.5,
-          status: 'ACTIVE',
-        },
-      ]);
+    http.expectOne('/api/customer/accounts').flush([
+      {
+        id: 7,
+        accountNumber: '1000000007',
+        accountType: 'SAVINGS',
+        balance: 1234.5,
+        status: 'ACTIVE',
+      },
+    ]);
     await fixture.whenStable();
     expect(fixture.nativeElement.textContent).toContain('1,234.50');
   });

@@ -3,19 +3,19 @@
     <h2>Create an account</h2>
 
     <mat-form-field appearance="outline">
-      <mat-label>Username</mat-label>
+      <mat-label>Username</mat-label><app-icon matPrefix name="user" />
       <input matInput type="text" formControlName="username" autocomplete="username" />
       <mat-error>Username is required</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Email</mat-label>
+      <mat-label>Email</mat-label><app-icon matPrefix name="mail" />
       <input matInput type="email" formControlName="email" autocomplete="email" />
       <mat-error>Enter a valid email address</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Password</mat-label>
+      <mat-label>Password</mat-label><app-icon matPrefix name="password" />
       <input
         matInput
         [type]="showPassword() ? 'text' : 'password'"
@@ -23,6 +23,7 @@
         autocomplete="new-password"
       />
       <button matButton matSuffix type="button" (click)="togglePassword()">
+        <app-icon matButtonIcon [name]="showPassword() ? 'hide' : 'show'" />
         {{ showPassword() ? 'Hide' : 'Show' }}
       </button>
       <mat-hint>8 to 72 characters</mat-hint>
@@ -30,10 +31,11 @@
     </mat-form-field>
 
     @if (errorMessage()) {
-      <p class="error" role="alert">{{ errorMessage() }}</p>
+      <p class="error" role="alert"><app-icon name="alert" />{{ errorMessage() }}</p>
     }
 
     <button matButton="filled" type="submit" [disabled]="form.invalid || loading()">
+      <app-icon matButtonIcon name="add-user" />
       {{ loading() ? 'Creating account...' : 'Create account' }}
     </button>
 
