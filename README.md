@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/gautam-parmar-ai/bank-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/gautam-parmar-ai/bank-management-system/actions/workflows/ci.yml)
 
-> 🚧 **Still in development.** Phases 0–6 are complete: the REST API and the Angular web application. Next come the desktop application and production engineering.
+**[Open the live demo](https://bank-management-system-five.vercel.app)**. After a quiet period, the server needs up to 30 seconds to wake up. You can sign up as a customer, but please don't enter real personal details.
 
 A banking platform built with Java and Spring Boot. It manages customers, accounts, transactions, employees and reports through a secured REST API and an Angular web application.
 
-This is a learning project. It uses test data only and is not intended for real banking.
+This is a learning project. It is not intended for real banking.
 
 ## Project status
 
@@ -19,8 +19,7 @@ This is a learning project. It uses test data only and is not intended for real 
 | 4 | Security and employee management | ✅ Complete |
 | 5 | Reporting and analytics | ✅ Complete |
 | 6 | Web application (Angular) | ✅ Complete |
-| 7 | Desktop application | Planned |
-| 8 | Production engineering | Planned |
+| 7 | Production engineering | 🚧 Docker, automated checks and hosting are done. Monitoring and backups come next |
 
 ## Features
 
@@ -42,6 +41,7 @@ This is a learning project. It uses test data only and is not intended for real 
 - JWT authentication with BCrypt password hashing
 - Role-based access for `ADMIN`, `EMPLOYEE` and `CUSTOMER`
 - Ownership checks, so customers can view only their own accounts
+- After 5 failed logins, a username has to wait a minute
 - Database locking that prevents simultaneous requests from overdrawing an account
 
 ## Tech stack
@@ -53,6 +53,7 @@ This is a learning project. It uses test data only and is not intended for real 
 | Database | PostgreSQL 18, Flyway migrations |
 | Testing | JUnit 5, Mockito, H2 in memory |
 | Build | Maven, Docker, GitHub Actions |
+| Hosting | Vercel (website and backend), Neon (PostgreSQL) |
 | Frontend | Angular 22, Angular Material, TypeScript |
 | Frontend testing | Vitest |
 
@@ -131,14 +132,31 @@ npm test
 
 GitHub runs all tests on every push, also against PostgreSQL, and then starts the whole application with Docker.
 
+## Hosting
+
+The live demo runs on Vercel, with a PostgreSQL database on Neon.
+
+- `vercel.json` sends requests under `/api` to the backend and all others to the website.
+- `Dockerfile.vercel` builds a backend that starts quickly, because Vercel stops it when nobody uses it.
+
+To host your own copy, import the repository in Vercel and set these environment variables:
+
+| Name | Value |
+|---|---|
+| `DATABASE_URL` | `jdbc:postgresql://<host>/<database>?sslmode=require`, using Neon's address without `-pooler` |
+| `DATABASE_USERNAME`, `DATABASE_PASSWORD` | The database login |
+| `JWT_SECRET` | A random secret of at least 32 characters |
+| `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The first admin, created when the backend starts |
+| `PORT` | `8080` |
+
 ## Main API endpoints
 
 | Path | Access |
 |---|---|
-| `/api/auth/register`, `/api/auth/login` | Public |
+| `/api/auth/register`, `/api/auth/login`, `/api/health` | Public |
 | `/api/customer/**` | Customers, own data only |
 | `/api/customers/**`, `/api/accounts/**`, `/api/transactions/**` | Employees and admins |
 | `/api/employee/**` | Employees and admins |
 | `/api/admin/**` | Admins |
 
-Except for registration and login, send the token with each API request: `Authorization: Bearer <token>`.
+Except for the public paths, send the token with each API request: `Authorization: Bearer <token>`.
