@@ -1,1 +1,27 @@
-<h2>Customer Dashboard</h2>
+<h2>My accounts</h2>
+
+<app-page-status [loading]="loading()" [error]="error()" (retry)="load()" />
+
+@if (notLinked()) {
+  <p>
+    Your login isn't connected to a bank account yet. Visit a branch with your ID, and an employee
+    will connect it for you.
+  </p>
+} @else if (!loading() && !error()) {
+  <ul>
+    @for (account of accounts(); track account.id) {
+      <li>
+        <a [routerLink]="['/customer/accounts', account.id]">
+          <span>{{ account.accountType | titlecase }} account</span>
+          <span class="number">{{ account.accountNumber }}</span>
+          <span class="balance">{{ account.balance | number: '1.2-2' }}</span>
+          @if (account.status !== 'ACTIVE') {
+            <span class="inactive">{{ account.status | titlecase }}</span>
+          }
+        </a>
+      </li>
+    } @empty {
+      <li>You don't have any accounts yet.</li>
+    }
+  </ul>
+}

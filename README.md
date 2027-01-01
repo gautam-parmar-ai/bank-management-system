@@ -1,8 +1,8 @@
 # Bank Management System
 
-> 🚧 **Still in development.** Currently in **Phase 6: Web Application**. The REST API for Phases 0–5 is complete, and the Angular frontend is being set up.
+> 🚧 **Still in development.** Phases 0–6 are complete: the REST API and the Angular web application. Next come the desktop application and production engineering.
 
-A banking platform built with Java and Spring Boot. It manages customers, accounts, transactions, employees and reports through a secured REST API.
+A banking platform built with Java and Spring Boot. It manages customers, accounts, transactions, employees and reports through a secured REST API and an Angular web application.
 
 This is a learning project. It uses test data only and is not intended for real banking.
 
@@ -16,7 +16,7 @@ This is a learning project. It uses test data only and is not intended for real 
 | 3 | Financial ledger and transactions | ✅ Complete |
 | 4 | Security and employee management | ✅ Complete |
 | 5 | Reporting and analytics | ✅ Complete |
-| **6** | **Web application (Angular)** | 🚧 **In progress** |
+| 6 | Web application (Angular) | ✅ Complete |
 | 7 | Desktop application | Planned |
 | 8 | Production engineering | Planned |
 
@@ -26,6 +26,14 @@ This is a learning project. It uses test data only and is not intended for real 
 - **Transactions:** deposits, withdrawals, transfers, history and statements
 - **Reports:** balances, transactions, account activity and financial statistics
 - **Administration:** employee management and audit logs
+
+### What each role can do in the web application
+
+| Role | Screens |
+|---|---|
+| Customer | Sign up, see own accounts and statements, transfer money |
+| Employee | Manage customers and accounts, deposit, withdraw, transfer, reports |
+| Admin | Manage employees, reports, audit log |
 
 ## Security
 
@@ -43,7 +51,8 @@ This is a learning project. It uses test data only and is not intended for real 
 | Database | H2 (development) |
 | Testing | JUnit 5, Mockito |
 | Build | Maven |
-| Frontend | Angular (in progress) |
+| Frontend | Angular 22, Angular Material, TypeScript |
+| Frontend testing | Vitest |
 
 ## Running the backend
 
@@ -74,10 +83,27 @@ You need Java 21 or later.
 
 The API runs at `http://localhost:8080`.
 
+## Running the web application
+
+You need Node.js 22.22.3+, 24.15+ or 26. Keep the backend running, then open a second terminal:
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Open `http://localhost:4200`.
+
 ## Running the tests
 
 ```bash
 ./mvnw clean test
+```
+
+```bash
+cd frontend
+npm test
 ```
 
 ## Main API endpoints

@@ -66,3 +66,14 @@ nav a.active {
     border-bottom: 1px solid #d5dedb;
   }
 }
+
+@media print {
+  header,
+  nav {
+    display: none;
+  }
+
+  .layout {
+    display: block;
+  }
+}

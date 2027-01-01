@@ -23,6 +23,8 @@ export class EmployeeList {
   protected readonly error = signal('');
 
   protected readonly showForm = signal(false);
+  /** The employee being edited, or null when adding a new one. */
+  protected readonly editing = signal<Employee | null>(null);
   protected readonly saving = signal(false);
   protected readonly message = signal('');
   protected readonly actionError = signal('');
@@ -54,13 +56,55 @@ export class EmployeeList {
     });
   }
 
-  protected toggleForm() {
-    this.form.reset();
+  protected openForm(employee: Employee | null) {
     this.clearMessages();
-    this.showForm.set(!this.showForm());
+    this.editing.set(employee);
+    this.form.reset({ username: employee?.username ?? '', email: employee?.email ?? '' });
+
+    // Passwords are only set when an employee is created.
+    const password = this.form.controls.password;
+    if (employee) {
+      password.disable();
+    } else {
+      password.enable();
+    }
+    this.showForm.set(true);
   }
 
-  protected createEmployee() {
+  protected closeForm() {
+    this.clearMessages();
+    this.showForm.set(false);
+  }
+
+  protected save() {
+    const employee = this.editing();
+    if (employee) {
+      this.updateEmployee(employee);
+    } else {
+      this.createEmployee();
+    }
+  }
+
+  private updateEmployee(employee: Employee) {
+    const { username, email } = this.form.getRawValue();
+    this.clearMessages();
+    this.saving.set(true);
+
+    this.employeeService.updateEmployee(employee.id, username, email).subscribe({
+      next: (updated) => {
+        this.saving.set(false);
+        this.closeForm();
+        this.replaceInList(updated);
+        this.message.set(`${updated.username} was saved.`);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.saving.set(false);
+        this.actionError.set(toErrorMessage(error));
+      },
+    });
+  }
+
+  private createEmployee() {
     const { username, email, password } = this.form.getRawValue();
     this.clearMessages();
     this.saving.set(true);
@@ -68,7 +112,7 @@ export class EmployeeList {
     this.employeeService.createEmployee(username, email, password).subscribe({
       next: () => {
         this.saving.set(false);
-        this.toggleForm();
+        this.closeForm();
         this.message.set(`${username} can now log in as an employee.`);
         this.loadEmployees();
       },
@@ -83,11 +127,13 @@ export class EmployeeList {
     this.clearMessages();
 
     this.employeeService.setEnabled(employee.id, enabled).subscribe({
-      // Swap the changed employee into the list, and keep the others.
-      next: (updated) =>
-        this.employees.update((list) => list.map((e) => (e.id === updated.id ? updated : e))),
+      next: (updated) => this.replaceInList(updated),
       error: (error: HttpErrorResponse) => this.actionError.set(toErrorMessage(error)),
     });
+  }
+
+  private replaceInList(updated: Employee) {
+    this.employees.update((list) => list.map((e) => (e.id === updated.id ? updated : e)));
   }
 
   private clearMessages() {

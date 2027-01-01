@@ -1,0 +1,5 @@
+<h2>{{ account().accountType | titlecase }} account {{ account().accountNumber }}</h2>
+<p class="balance">{{ account().balance | number: '1.2-2' }}</p>
+<p class="status" [class.inactive]="account().status !== 'ACTIVE'">
+  {{ account().status | titlecase }}
+</p>

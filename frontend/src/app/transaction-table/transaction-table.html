@@ -1,0 +1,28 @@
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Date</th>
+        <th scope="col">Description</th>
+        <th scope="col" class="amount">Amount</th>
+        <th scope="col" class="amount">Balance</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.id) {
+        <tr>
+          <td>{{ row.date | date: 'd MMM y, HH:mm' }}</td>
+          <td>{{ row.description }}</td>
+          <td class="amount" [class.money-in]="!row.moneyOut">
+            {{ row.moneyOut ? '−' : '+' }}{{ row.amount | number: '1.2-2' }}
+          </td>
+          <td class="amount">{{ row.balance | number: '1.2-2' }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">No transactions yet.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

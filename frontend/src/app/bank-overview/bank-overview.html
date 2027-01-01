@@ -1,0 +1,26 @@
+<app-page-status [loading]="loading()" [error]="error()" (retry)="load()" />
+
+@if (report(); as report) {
+  <dl>
+    <div>
+      <dt>Total balance</dt>
+      <dd>{{ report.totalBalance | number: '1.2-2' }}</dd>
+    </div>
+    <div>
+      <dt>Accounts</dt>
+      <dd>{{ report.totalAccounts }}</dd>
+    </div>
+    <div>
+      <dt>Active</dt>
+      <dd>{{ report.activeAccounts }}</dd>
+    </div>
+    <div>
+      <dt>Frozen</dt>
+      <dd>{{ report.frozenAccounts }}</dd>
+    </div>
+    <div>
+      <dt>Closed</dt>
+      <dd>{{ report.closedAccounts }}</dd>
+    </div>
+  </dl>
+}

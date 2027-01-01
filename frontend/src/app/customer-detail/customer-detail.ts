@@ -9,11 +9,13 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { Account, AccountService, AccountType } from '../account.service';
 import { toErrorMessage } from '../api-error';
-import { Customer, CustomerService } from '../customer.service';
+import { CustomerForm } from '../customer-form/customer-form';
+import { Customer, CustomerRequest, CustomerService } from '../customer.service';
 import { PageStatus } from '../page-status/page-status';
 
 @Component({
   imports: [
+    CustomerForm,
     PageStatus,
     ReactiveFormsModule,
     RouterLink,
@@ -42,6 +44,7 @@ export class CustomerDetail {
   protected readonly loading = signal(false);
   protected readonly error = signal('');
 
+  protected readonly editing = signal(false);
   protected readonly saving = signal(false);
   protected readonly message = signal('');
   protected readonly actionError = signal('');
@@ -74,6 +77,19 @@ export class CustomerDetail {
         this.error.set(toErrorMessage(error));
         this.loading.set(false);
       },
+    });
+  }
+
+  protected updateCustomer(request: CustomerRequest) {
+    this.startSaving();
+
+    this.customerService.updateCustomer(this.customerId, request).subscribe({
+      next: (customer) => {
+        this.customer.set(customer);
+        this.editing.set(false);
+        this.finish('The details were saved.');
+      },
+      error: (error: HttpErrorResponse) => this.fail(error),
     });
   }
 

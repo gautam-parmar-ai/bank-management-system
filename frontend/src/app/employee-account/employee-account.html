@@ -1,0 +1,103 @@
+@if (account(); as account) {
+  <p class="back no-print">
+    <a [routerLink]="['/employee/customers', account.customer.id]">
+      Back to {{ account.customer.firstName }} {{ account.customer.lastName }}
+    </a>
+  </p>
+
+  <app-account-summary [account]="account" />
+  <p>Account holder: {{ account.customer.firstName }} {{ account.customer.lastName }}</p>
+
+  @if (message()) {
+    <p class="success no-print" role="status">{{ message() }}</p>
+  }
+  @if (actionError()) {
+    <p class="error no-print" role="alert">{{ actionError() }}</p>
+  }
+
+  @if (account.status === 'ACTIVE') {
+    <section class="no-print">
+      <h3>Move money</h3>
+      <div class="buttons choices">
+        @for (choice of moneyActions; track choice.action) {
+          <button
+            [matButton]="moneyAction() === choice.action ? 'filled' : 'outlined'"
+            type="button"
+            [attr.aria-pressed]="moneyAction() === choice.action"
+            (click)="chooseAction(choice.action)"
+          >
+            {{ choice.label }}
+          </button>
+        }
+      </div>
+      <app-money-form
+        [action]="moneyAction()"
+        [saving]="saving()"
+        (confirmed)="moveMoney($event)"
+      />
+    </section>
+  }
+
+  @if (account.status !== 'CLOSED') {
+    <section class="no-print">
+      <h3>Account status</h3>
+      @if (confirmingClose()) {
+        <p>Close this account? This can't be undone.</p>
+        <div class="buttons">
+          <button matButton="filled" type="button" (click)="changeStatus('close')">
+            Yes, close it
+          </button>
+          <button matButton="outlined" type="button" (click)="confirmingClose.set(false)">
+            Keep it open
+          </button>
+        </div>
+      } @else {
+        <div class="buttons">
+          @if (account.status === 'ACTIVE') {
+            <button
+              matButton="outlined"
+              type="button"
+              [disabled]="saving()"
+              (click)="changeStatus('freeze')"
+            >
+              Freeze
+            </button>
+          } @else {
+            <button
+              matButton="outlined"
+              type="button"
+              [disabled]="saving()"
+              (click)="changeStatus('reactivate')"
+            >
+              Reactivate
+            </button>
+          }
+          <button
+            matButton="outlined"
+            type="button"
+            [disabled]="saving()"
+            (click)="confirmingClose.set(true)"
+          >
+            Close account
+          </button>
+        </div>
+      }
+    </section>
+  }
+
+  @if (history(); as history) {
+    <section>
+      <div class="title-row">
+        <h3>Statement</h3>
+        <button class="no-print" matButton="outlined" type="button" (click)="print()">Print</button>
+      </div>
+      <app-transaction-table
+        [transactions]="history.content"
+        [accountNumber]="account.accountNumber"
+      />
+      <app-pager class="no-print" [page]="history" (pageChange)="load($event)" />
+    </section>
+  }
+}
+
+<app-page-status [loading]="loading()" [error]="error()" (retry)="load()" />

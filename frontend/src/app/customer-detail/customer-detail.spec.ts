@@ -61,6 +61,24 @@ describe('CustomerDetail', () => {
     expect(page.textContent).toContain('No accounts yet');
   });
 
+  it('edits the details, starting from the current ones', async () => {
+    button('Edit details').click();
+    await fixture.whenStable();
+    const phone = page.querySelector<HTMLInputElement>('input[formControlName="phoneNumber"]')!;
+    expect(phone.value).toBe('0000000000');
+
+    phone.value = '1111111111';
+    phone.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    button('Save customer').click();
+
+    const request = http.expectOne({ method: 'PUT', url: customerUrl });
+    expect(request.request.body.phoneNumber).toBe('1111111111');
+    request.flush({ ...maria, phoneNumber: '1111111111' });
+    await fixture.whenStable();
+    expect(page.textContent).toContain('1111111111');
+  });
+
   it('opens an account for this customer', async () => {
     button('Open savings account').click();
     const request = http.expectOne('/api/accounts');

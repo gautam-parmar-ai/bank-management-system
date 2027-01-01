@@ -121,6 +121,7 @@ class SecurityAccessTest {
         "/api/customers/1/accounts",
         "/api/accounts",
         "/api/accounts/1",
+        "/api/accounts/by-number/1000000002",
         "/api/transactions/account/1",
         "/api/transactions/account/1/statement",
         "/api/employee/customers",
@@ -220,6 +221,62 @@ class SecurityAccessTest {
                 .andExpect(jsonPath("$.content.length()").value(1))
                 .andExpect(jsonPath("$.content[0].balanceAfter").value(70.0))
                 .andExpect(content().string(not(containsString("5030."))));
+    }
+
+    @Test
+    void customerCanTransferFromOwnAccount() throws Exception {
+
+        transferAsAlice(aliceAccount, "1000000002", "30.00")
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.balanceAfter").value(70.0))
+                .andExpect(content().string(not(containsString("5030."))));
+
+        assertEquals(0, new BigDecimal("70.00").compareTo(aliceAccount.getBalance()));
+        assertEquals(0, new BigDecimal("5030.00").compareTo(bobAccount.getBalance()));
+    }
+
+    @Test
+    void customerCannotUseTransfersToTakeAnotherCustomersMoney() throws Exception {
+
+        transferAsAlice(bobAccount, "1000000001", "30.00")
+                .andExpect(status().isNotFound());
+
+        assertEquals(0, new BigDecimal("5000.00").compareTo(bobAccount.getBalance()));
+    }
+
+    @Test
+    void transferToUnknownAccountNumberIsNotFound() throws Exception {
+        transferAsAlice(aliceAccount, "9999999999", "30.00")
+                .andExpect(status().isNotFound());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"0", "-5", "1.005"})
+    void invalidTransferAmountsAreRejected(String amount) throws Exception {
+
+        transferAsAlice(aliceAccount, "1000000002", amount)
+                .andExpect(status().isBadRequest());
+
+        assertEquals(0, new BigDecimal("100.00").compareTo(aliceAccount.getBalance()));
+    }
+
+    @Test
+    void employeeCanFindAccountByNumber() throws Exception {
+        mockMvc.perform(get("/api/accounts/by-number/1000000002")
+                        .header("Authorization", bearer("employee")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(bobAccount.getId()));
+    }
+
+    @Test
+    void auditLogShowsWhoMovedTheMoney() throws Exception {
+
+        transferAsAlice(aliceAccount, "1000000002", "30.00").andExpect(status().isCreated());
+
+        mockMvc.perform(get("/api/admin/audit-logs").header("Authorization", bearer("admin")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].username").value("alice"))
+                .andExpect(jsonPath("$.content[0].action").value("TRANSFER"));
     }
 
     @Test
@@ -389,6 +446,16 @@ class SecurityAccessTest {
     }
 
     // ---------- Helpers ----------
+
+    private ResultActions transferAsAlice(
+            Account from, String toAccountNumber, String amount) throws Exception {
+
+        return mockMvc.perform(post("/api/customer/accounts/" + from.getId() + "/transfers")
+                .header("Authorization", bearer("alice"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"destinationAccountNumber\": \"" + toAccountNumber
+                        + "\", \"amount\": " + amount + "}"));
+    }
 
     private ResultActions link(
             String actingUser, String usernameToLink) throws Exception {

@@ -1,0 +1,28 @@
+/* A row of important numbers, shared by the dashboards and the reports */
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 3rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  background: white;
+  border: 1px solid #d5dedb;
+  border-radius: 0.5rem;
+}
+
+dt {
+  color: #44615a;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+  font:
+    400 1.75rem / 1.2 Georgia,
+    serif;
+}
+
+dd small {
+  display: block;
+  color: #44615a;
+  font: var(--mat-sys-body-medium);
+}

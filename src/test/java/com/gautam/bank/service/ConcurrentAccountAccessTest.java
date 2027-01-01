@@ -18,8 +18,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import com.gautam.bank.exception.BusinessRuleException;
 import com.gautam.bank.model.Account;
 import com.gautam.bank.model.AccountType;
+import com.gautam.bank.model.AppUser;
 import com.gautam.bank.model.Customer;
+import com.gautam.bank.model.UserRole;
 import com.gautam.bank.repository.AccountRepository;
+import com.gautam.bank.repository.AppUserRepository;
 import com.gautam.bank.repository.CustomerRepository;
 
 // Not @Transactional: the other threads couldn't see uncommitted test data.
@@ -41,6 +44,12 @@ class ConcurrentAccountAccessTest {
     private AccountService accountService;
 
     @Autowired
+    private CustomerPortalService customerPortalService;
+
+    @Autowired
+    private AppUserRepository appUserRepository;
+
+    @Autowired
     private AccountRepository accountRepository;
 
     @Autowired
@@ -59,6 +68,27 @@ class ConcurrentAccountAccessTest {
 
         assertEquals(1, runTogether(withdrawals), "Only one withdrawal should succeed");
         assertBalance("20.00", accountId);
+    }
+
+    @Test
+    void simultaneousCustomerTransfersCannotOverdrawAccount() throws Exception {
+
+        Long accountId = createAccount("3000000005", "100.00");
+        Long destinationId = createAccount("3000000006", "0.00");
+
+        AppUser user = new AppUser("racer", "racer@example.com", "unused", UserRole.CUSTOMER);
+        user.setCustomer(accountRepository.findById(accountId).orElseThrow().getCustomer());
+        appUserRepository.save(user);
+
+        List<Callable<Boolean>> transfers = new ArrayList<>();
+        for (int i = 0; i < REQUESTS; i++) {
+            transfers.add(() -> succeeds(() -> customerPortalService.transfer(
+                    "racer", accountId, "3000000006", new BigDecimal("80.00"))));
+        }
+
+        assertEquals(1, runTogether(transfers), "Only one transfer should succeed");
+        assertBalance("20.00", accountId);
+        assertBalance("80.00", destinationId);
     }
 
     @Test

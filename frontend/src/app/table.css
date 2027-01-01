@@ -30,3 +30,12 @@ tbody tr {
 td a {
   color: var(--bank-green);
 }
+
+.amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.money-in {
+  color: #0b6b3a;
+}

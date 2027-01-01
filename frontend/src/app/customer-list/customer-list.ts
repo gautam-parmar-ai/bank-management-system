@@ -1,29 +1,19 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { toErrorMessage } from '../api-error';
-import { Customer, CustomerService } from '../customer.service';
+import { CustomerForm } from '../customer-form/customer-form';
+import { Customer, CustomerRequest, CustomerService } from '../customer.service';
 import { PageStatus } from '../page-status/page-status';
 
 @Component({
-  imports: [
-    PageStatus,
-    ReactiveFormsModule,
-    RouterLink,
-    MatButtonModule,
-    MatFormFieldModule,
-    MatInputModule,
-  ],
+  imports: [CustomerForm, PageStatus, RouterLink, MatButtonModule],
   selector: 'app-customer-list',
   styleUrls: ['../table.css', '../form-page.css'],
   templateUrl: './customer-list.html',
 })
 export class CustomerList {
-  private readonly formBuilder = inject(FormBuilder);
   private readonly customerService = inject(CustomerService);
 
   protected readonly customers = signal<Customer[]>([]);
@@ -34,16 +24,6 @@ export class CustomerList {
   protected readonly saving = signal(false);
   protected readonly message = signal('');
   protected readonly actionError = signal('');
-
-  // The same rules as CustomerRequest.java
-  protected readonly form = this.formBuilder.nonNullable.group({
-    firstName: ['', Validators.required],
-    lastName: ['', Validators.required],
-    email: ['', [Validators.required, Validators.email]],
-    phoneNumber: ['', Validators.required],
-    address: [''],
-    dateOfBirth: [''],
-  });
 
   constructor() {
     this.loadCustomers();
@@ -66,22 +46,13 @@ export class CustomerList {
   }
 
   protected toggleForm() {
-    this.form.reset();
     this.clearMessages();
     this.showForm.set(!this.showForm());
   }
 
-  protected createCustomer() {
-    const values = this.form.getRawValue();
+  protected createCustomer(request: CustomerRequest) {
     this.clearMessages();
     this.saving.set(true);
-
-    // The optional fields are sent as null when they are empty.
-    const request = {
-      ...values,
-      address: values.address || null,
-      dateOfBirth: values.dateOfBirth || null,
-    };
 
     this.customerService.createCustomer(request).subscribe({
       next: (customer) => {

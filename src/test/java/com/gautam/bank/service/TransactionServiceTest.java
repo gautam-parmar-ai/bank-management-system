@@ -42,6 +42,9 @@ class TransactionServiceTest {
     @Mock
     private TransactionRepository transactionRepository;
 
+    @Mock
+    private AuditService auditService;
+
     @InjectMocks
     private TransactionService transactionService;
 

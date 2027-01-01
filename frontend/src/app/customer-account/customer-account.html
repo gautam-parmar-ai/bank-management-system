@@ -1,0 +1,35 @@
+<p class="back no-print"><a routerLink="/customer">Back to my accounts</a></p>
+
+@if (account(); as account) {
+  <app-account-summary [account]="account" />
+
+  @if (message()) {
+    <p class="success no-print" role="status">{{ message() }}</p>
+  }
+  @if (actionError()) {
+    <p class="error no-print" role="alert">{{ actionError() }}</p>
+  }
+
+  @if (account.status === 'ACTIVE') {
+    <section class="no-print">
+      <h3>Transfer money</h3>
+      <app-money-form action="TRANSFER" [saving]="saving()" (confirmed)="transfer($event)" />
+    </section>
+  }
+
+  @if (history(); as history) {
+    <section>
+      <div class="title-row">
+        <h3>Statement</h3>
+        <button class="no-print" matButton="outlined" type="button" (click)="print()">Print</button>
+      </div>
+      <app-transaction-table
+        [transactions]="history.content"
+        [accountNumber]="account.accountNumber"
+      />
+      <app-pager class="no-print" [page]="history" (pageChange)="load($event)" />
+    </section>
+  }
+}
+
+<app-page-status [loading]="loading()" [error]="error()" (retry)="load()" />

@@ -1,7 +1,7 @@
 package com.gautam.bank.service;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -42,7 +42,7 @@ public class AuditService {
         auditLogRepository.save(auditLog);
     }
 
-    public List<AuditLog> getAllLogs() {
-        return auditLogRepository.findAllByOrderByTimestampDesc();
+    public Page<AuditLog> getLogs(Pageable pageable) {
+        return auditLogRepository.findAllByOrderByTimestampDescIdDesc(pageable);
     }
 }

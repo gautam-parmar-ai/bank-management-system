@@ -1,0 +1,16 @@
+.period {
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  max-width: none;
+  margin: 1rem 0 0;
+  padding-bottom: 0.5rem;
+}
+
+.period button {
+  height: 3.5rem;
+}
+
+tfoot tr {
+  border-top: 2px solid #d5dedb;
+}

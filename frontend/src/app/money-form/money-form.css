@@ -1,0 +1,14 @@
+.confirm {
+  max-width: 400px;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background: white;
+  border: 2px solid var(--bank-green);
+  border-radius: 0.5rem;
+}
+
+.confirm p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}

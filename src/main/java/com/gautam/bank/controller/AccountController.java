@@ -54,6 +54,13 @@ public class AccountController {
         return ResponseEntity.ok(account);
     }
 
+    @GetMapping("/api/accounts/by-number/{accountNumber}")
+    public ResponseEntity<Account> getAccountByNumber(@PathVariable String accountNumber){
+        Account account = accountService.getAccountByNumber(accountNumber);
+
+        return ResponseEntity.ok(account);
+    }
+
     @GetMapping("/api/customers/{customerId}/accounts")
     public ResponseEntity<List<Account>> getAccountByCustomerId(@PathVariable Long customerId){
 

@@ -52,6 +52,24 @@ describe('EmployeeList', () => {
     expect(button('Activate')).toBeDefined();
   });
 
+  it('edits an employee without asking for a password', async () => {
+    button('Edit').click();
+    await fixture.whenStable();
+    expect(page.querySelector('input[formControlName="password"]')).toBeNull();
+
+    const input = page.querySelector<HTMLInputElement>('input[formControlName="email"]')!;
+    input.value = 'new@example.com';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    button('Save employee').click();
+
+    const request = http.expectOne({ method: 'PUT', url: `${url}/7` });
+    expect(request.request.body).toEqual({ username: 'luca', email: 'new@example.com' });
+    request.flush({ ...luca, email: 'new@example.com' });
+    await fixture.whenStable();
+    expect(page.querySelector('table')?.textContent).toContain('new@example.com');
+  });
+
   it('creates an employee and reloads the list', async () => {
     const request = await submitNewEmployee();
     request.flush('Employee registered successfully');

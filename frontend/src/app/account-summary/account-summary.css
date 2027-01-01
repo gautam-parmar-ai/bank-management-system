@@ -1,0 +1,20 @@
+h2 {
+  margin: 0;
+}
+
+.balance {
+  margin: 0.75rem 0 0;
+  font:
+    400 2.5rem / 1.2 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  margin: 0.25rem 0 1.5rem;
+  color: #44615a;
+}
+
+.status.inactive {
+  color: #8c1d18;
+}

@@ -24,11 +24,16 @@ import jakarta.transaction.Transactional;
 public class TransactionService {
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
+    private final AuditService auditService;
 
-    public TransactionService(AccountRepository accountRepository, TransactionRepository transactionRepository){
+    public TransactionService(
+            AccountRepository accountRepository,
+            TransactionRepository transactionRepository,
+            AuditService auditService){
 
         this.accountRepository = accountRepository;
         this.transactionRepository = transactionRepository;
+        this.auditService = auditService;
 
     }
 
@@ -44,10 +49,11 @@ public class TransactionService {
         }
 
         if(amount == null || amount.compareTo(BigDecimal.ZERO) <= 0){
-            throw new BusinessRuleException("Deposit amount mus be greater than zero");
+            throw new BusinessRuleException("Deposit amount must be greater than zero");
         }
 
         account.deposit(amount);
+        auditService.logAction("DEPOSIT", "Deposited " + amount + " into account " + account.getAccountNumber());
 
         Transaction transaction = new Transaction(TransactionType.DEPOSIT, amount, null, account, null, account.getBalance());
         return mapToResponse(transactionRepository.save(transaction));
@@ -71,6 +77,7 @@ public class TransactionService {
         }
 
         account.withdrawal(amount);
+        auditService.logAction("WITHDRAWAL", "Withdrew " + amount + " from account " + account.getAccountNumber());
 
         Transaction transaction = new Transaction(TransactionType.WITHDRAWAL, amount, account, null, account.getBalance(), null);
 
@@ -112,6 +119,8 @@ public class TransactionService {
 
         sourceAccount.withdrawal(amount);
         destinationAccount.deposit(amount);
+        auditService.logAction("TRANSFER", "Transferred " + amount + " from account "
+            + sourceAccount.getAccountNumber() + " to account " + destinationAccount.getAccountNumber());
 
         Transaction transaction = new Transaction(TransactionType.TRANSFER, amount, sourceAccount, destinationAccount, sourceAccount.getBalance(), destinationAccount.getBalance());
 

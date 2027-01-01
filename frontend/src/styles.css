@@ -2,4 +2,7 @@
 html {
   --bank-green: #0f3d34;
   --mat-sys-primary: var(--bank-green);
+
+  /* A page background that matches the green */
+  --mat-sys-surface: #f5f8f7;
 }

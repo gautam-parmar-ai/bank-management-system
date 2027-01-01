@@ -25,6 +25,10 @@ export class EmployeeService {
     );
   }
 
+  updateEmployee(id: number, username: string, email: string) {
+    return this.http.put<Employee>(`${this.url}/${id}`, { username, email });
+  }
+
   setEnabled(id: number, enabled: boolean) {
     const action = enabled ? 'activate' : 'deactivate';
     return this.http.patch<Employee>(`${this.url}/${id}/${action}`, null);

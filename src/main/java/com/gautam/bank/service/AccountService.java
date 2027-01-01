@@ -1,5 +1,6 @@
 package com.gautam.bank.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -20,23 +21,32 @@ public class AccountService {
     
     private final AccountRepository accountRepository;
     private final CustomerRepository customerRepository;
+    private final AuditService auditService;
 
-    public AccountService(AccountRepository accountRepository, CustomerRepository customerRepository){
+    public AccountService(
+            AccountRepository accountRepository,
+            CustomerRepository customerRepository,
+            AuditService auditService){
+
         this.accountRepository = accountRepository;
         this.customerRepository = customerRepository;
+        this.auditService = auditService;
     }
 
     //Service Logic for Account opening!
 
+    @Transactional
     public Account openAccount(Long customerId, AccountType accountType){
         Customer customer = customerRepository.findById(customerId)
         .orElseThrow(() -> new ResourceNotFoundException("Customer not found with ID: " + customerId));
         
         String accountNumber = generateAccountNumber();
 
-        Account account = new Account(accountNumber, accountType, customer);
+        Account account = accountRepository.save(new Account(accountNumber, accountType, customer));
 
-        return accountRepository.save(account);
+        auditService.logAction("ACCOUNT_OPENED", "Opened account " + accountNumber);
+
+        return account;
     }
 
     //Generate Account Number
@@ -75,6 +85,13 @@ public class AccountService {
         return account;
     }
 
+    //Get Account by account number
+
+    public Account getAccountByNumber(String accountNumber){
+        return accountRepository.findByAccountNumber(accountNumber)
+            .orElseThrow(() -> new ResourceNotFoundException("No account exists with the number: " + accountNumber));
+    }
+
     //Get Accounts by Customer Id
 
     public List<Account> getAccountsByCustomerId(Long customerId){
@@ -106,6 +123,7 @@ public class AccountService {
         }
 
         account.setStatus(AccountStatus.FROZEN);
+        auditService.logAction("ACCOUNT_FROZEN", "Froze account " + account.getAccountNumber());
         
         return accountRepository.save(account);
     }
@@ -123,6 +141,7 @@ public class AccountService {
         } 
 
         account.setStatus(AccountStatus.ACTIVE);
+        auditService.logAction("ACCOUNT_REACTIVATED", "Reactivated account " + account.getAccountNumber());
 
         return accountRepository.save(account);
 
@@ -139,7 +158,12 @@ public class AccountService {
             throw new BusinessRuleException("Account is already closed");
         }
 
+        if(account.getBalance().compareTo(BigDecimal.ZERO) != 0){
+            throw new BusinessRuleException("Withdraw the remaining balance before closing the account");
+        }
+
         account.setStatus(AccountStatus.CLOSED);
+        auditService.logAction("ACCOUNT_CLOSED", "Closed account " + account.getAccountNumber());
 
         return accountRepository.save(account);
     }

@@ -1,28 +1,37 @@
-<p><a routerLink="/employee/customers">Back to customers</a></p>
+<p class="back"><a routerLink="/employee/customers">Back to customers</a></p>
 
 <app-page-status [loading]="loading()" [error]="error()" (retry)="load()" />
 
 @if (customer(); as customer) {
-  <h2>{{ customer.firstName }} {{ customer.lastName }}</h2>
+  <div class="title-row">
+    <h2>{{ customer.firstName }} {{ customer.lastName }}</h2>
+    <button matButton="outlined" type="button" (click)="editing.set(!editing())">
+      {{ editing() ? 'Cancel' : 'Edit details' }}
+    </button>
+  </div>
 
-  <dl>
-    <div>
-      <dt>Email</dt>
-      <dd>{{ customer.email }}</dd>
-    </div>
-    <div>
-      <dt>Phone</dt>
-      <dd>{{ customer.phoneNumber }}</dd>
-    </div>
-    <div>
-      <dt>Address</dt>
-      <dd>{{ customer.address || '–' }}</dd>
-    </div>
-    <div>
-      <dt>Date of birth</dt>
-      <dd>{{ (customer.dateOfBirth | date: 'd MMM y') || '–' }}</dd>
-    </div>
-  </dl>
+  @if (editing()) {
+    <app-customer-form [customer]="customer" [saving]="saving()" (saved)="updateCustomer($event)" />
+  } @else {
+    <dl>
+      <div>
+        <dt>Email</dt>
+        <dd>{{ customer.email }}</dd>
+      </div>
+      <div>
+        <dt>Phone</dt>
+        <dd>{{ customer.phoneNumber }}</dd>
+      </div>
+      <div>
+        <dt>Address</dt>
+        <dd>{{ customer.address || '–' }}</dd>
+      </div>
+      <div>
+        <dt>Date of birth</dt>
+        <dd>{{ (customer.dateOfBirth | date: 'd MMM y') || '–' }}</dd>
+      </div>
+    </dl>
+  }
 
   @if (message()) {
     <p class="success" role="status">{{ message() }}</p>
@@ -68,7 +77,9 @@
         <tbody>
           @for (account of accounts(); track account.id) {
             <tr>
-              <td>{{ account.accountNumber }}</td>
+              <td>
+                <a [routerLink]="['/employee/accounts', account.id]">{{ account.accountNumber }}</a>
+              </td>
               <td>{{ account.accountType | titlecase }}</td>
               <td>{{ account.status | titlecase }}</td>
               <td>{{ account.createdAt | date: 'd MMM y' }}</td>

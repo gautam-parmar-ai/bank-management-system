@@ -1,7 +1,7 @@
 package com.gautam.bank.repository;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.gautam.bank.model.AuditLog;
@@ -9,5 +9,5 @@ import com.gautam.bank.model.AuditLog;
 public interface AuditLogRepository
         extends JpaRepository<AuditLog, Long> {
 
-    List<AuditLog> findAllByOrderByTimestampDesc();
+    Page<AuditLog> findAllByOrderByTimestampDescIdDesc(Pageable pageable);
 }

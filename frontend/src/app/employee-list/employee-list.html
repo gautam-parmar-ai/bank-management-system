@@ -1,12 +1,16 @@
 <div class="title-row">
   <h2>Employees</h2>
-  <button [matButton]="showForm() ? 'outlined' : 'filled'" type="button" (click)="toggleForm()">
+  <button
+    [matButton]="showForm() ? 'outlined' : 'filled'"
+    type="button"
+    (click)="showForm() ? closeForm() : openForm(null)"
+  >
     {{ showForm() ? 'Cancel' : 'Add employee' }}
   </button>
 </div>
 
 @if (showForm()) {
-  <form [formGroup]="form" (ngSubmit)="createEmployee()">
+  <form [formGroup]="form" (ngSubmit)="save()">
     <mat-form-field appearance="outline">
       <mat-label>Username</mat-label>
       <input matInput type="text" formControlName="username" autocomplete="off" />
@@ -19,12 +23,14 @@
       <mat-error>Enter a valid email address</mat-error>
     </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Password</mat-label>
-      <input matInput type="password" formControlName="password" autocomplete="new-password" />
-      <mat-hint>8 to 72 characters</mat-hint>
-      <mat-error>Use 8 to 72 characters</mat-error>
-    </mat-form-field>
+    @if (!editing()) {
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" autocomplete="new-password" />
+        <mat-hint>8 to 72 characters</mat-hint>
+        <mat-error>Use 8 to 72 characters</mat-error>
+      </mat-form-field>
+    }
 
     <button matButton="filled" type="submit" [disabled]="form.invalid || saving()">
       {{ saving() ? 'Saving...' : 'Save employee' }}
@@ -50,7 +56,7 @@
           <th scope="col">Username</th>
           <th scope="col">Email</th>
           <th scope="col">Status</th>
-          <th scope="col">Action</th>
+          <th scope="col">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -60,7 +66,15 @@
             <td>{{ employee.username }}</td>
             <td>{{ employee.email }}</td>
             <td>{{ employee.enabled ? 'Active' : 'Deactivated' }}</td>
-            <td>
+            <td class="buttons">
+              <button
+                matButton="outlined"
+                type="button"
+                [attr.aria-label]="'Edit ' + employee.username"
+                (click)="openForm(employee)"
+              >
+                Edit
+              </button>
               <button
                 matButton="outlined"
                 type="button"

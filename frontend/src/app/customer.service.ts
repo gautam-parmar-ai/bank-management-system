@@ -32,6 +32,10 @@ export class CustomerService {
     return this.http.get<Customer>(`/api/employee/customers/${id}`);
   }
 
+  updateCustomer(id: number, customer: CustomerRequest) {
+    return this.http.put<Customer>(`/api/employee/customers/${id}`, customer);
+  }
+
   /** The username is null when no login is linked yet. */
   getLinkedLogin(id: number) {
     return this.http.get<{ username: string | null }>(`/api/employee/customers/${id}/login`);

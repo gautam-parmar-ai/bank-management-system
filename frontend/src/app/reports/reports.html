@@ -1,0 +1,117 @@
+<h2>Reports</h2>
+
+<form class="period" [formGroup]="form" (ngSubmit)="load()">
+  <mat-form-field appearance="outline">
+    <mat-label>From</mat-label>
+    <input matInput type="date" formControlName="from" />
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>To</mat-label>
+    <input matInput type="date" formControlName="to" />
+  </mat-form-field>
+  <button matButton="filled" type="submit" [disabled]="form.invalid || loading()">
+    Show report
+  </button>
+</form>
+
+<app-page-status [loading]="loading()" [error]="error()" (retry)="load()" />
+
+@if (report(); as report) {
+  <section>
+    <h3>
+      Money moved from {{ report.from | date: 'd MMM y' }} to {{ report.to | date: 'd MMM y' }}
+    </h3>
+    <dl>
+      <div>
+        <dt>Deposits</dt>
+        <dd>
+          {{ report.statistics.totalDeposits | number: '1.2-2' }}
+          <small>Count: {{ report.statistics.depositCount }}</small>
+        </dd>
+      </div>
+      <div>
+        <dt>Withdrawals</dt>
+        <dd>
+          {{ report.statistics.totalWithdrawals | number: '1.2-2' }}
+          <small>Count: {{ report.statistics.withdrawalCount }}</small>
+        </dd>
+      </div>
+      <div>
+        <dt>Transfers</dt>
+        <dd>
+          {{ report.statistics.totalTransfers | number: '1.2-2' }}
+          <small>Count: {{ report.statistics.transferCount }}</small>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section>
+    <h3>Transactions</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Type</th>
+            <th scope="col">From account</th>
+            <th scope="col">To account</th>
+            <th scope="col" class="amount">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (transaction of report.transactions.content; track transaction.transactionId) {
+            <tr>
+              <td>{{ transaction.createdAt | date: 'd MMM y, HH:mm' }}</td>
+              <td>{{ transaction.transactionType | titlecase }}</td>
+              <td>{{ transaction.sourceAccountNumber || '–' }}</td>
+              <td>{{ transaction.destinationAccountNumber || '–' }}</td>
+              <td class="amount">{{ transaction.amount | number: '1.2-2' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">No transactions in this period.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pager [page]="report.transactions" (pageChange)="loadPage(report, $event)" />
+  </section>
+
+  <section>
+    <h3>Account balances now</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Account number</th>
+            <th scope="col">Type</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="amount">Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (account of report.balances.accounts; track account.accountId) {
+            <tr>
+              <td>{{ account.accountNumber }}</td>
+              <td>{{ account.accountType | titlecase }}</td>
+              <td>{{ account.status | titlecase }}</td>
+              <td class="amount">{{ account.balance | number: '1.2-2' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4">No accounts yet.</td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="3">Total</th>
+            <td class="amount">{{ report.balances.totalBalance | number: '1.2-2' }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+}
