@@ -1,3 +1,4 @@
+/* Shared by every page that shows a table */
 .table-wrapper {
   overflow-x: auto;
   background: white;

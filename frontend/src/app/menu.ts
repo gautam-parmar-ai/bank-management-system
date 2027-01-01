@@ -10,6 +10,9 @@ export const MENUS: Record<LoginResponse['role'], MenuItem[]> = {
     { label: 'Dashboard', path: '/employee' },
     { label: 'Customers', path: '/employee/customers' },
   ],
-  ADMIN: [{ label: 'Dashboard', path: '/admin' }],
+  ADMIN: [
+    { label: 'Dashboard', path: '/admin' },
+    { label: 'Employees', path: '/admin/employees' },
+  ],
   CUSTOMER: [{ label: 'Dashboard', path: '/customer' }],
 };

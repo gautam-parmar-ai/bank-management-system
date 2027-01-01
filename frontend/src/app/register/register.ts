@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
+import { toErrorMessage } from '../api-error';
 import { AuthService } from '../auth.service';
 import { FrontPage } from '../front-page/front-page';
 
@@ -50,17 +51,8 @@ export class Register {
       next: () => this.router.navigate(['/login'], { queryParams: { registered: true } }),
       error: (error: HttpErrorResponse) => {
         this.loading.set(false);
-        this.errorMessage.set(this.toMessage(error));
+        this.errorMessage.set(toErrorMessage(error));
       },
     });
-  }
-
-  private toMessage(error: HttpErrorResponse): string {
-    // 400 = invalid input, 409 = username or email already taken.
-    // The backend explains both in its JSON "message" field.
-    if (error.status === 400 || error.status === 409) {
-      return JSON.parse(error.error).message;
-    }
-    return 'Something went wrong. Is the bank server running?';
   }
 }

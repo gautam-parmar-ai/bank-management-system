@@ -1,0 +1,41 @@
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  margin: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  max-width: 400px;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid #d5dedb;
+  border-radius: 0.5rem;
+}
+
+.success,
+.error {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.success {
+  color: #0f3d34;
+  background: #e3efeb;
+}
+
+.error {
+  color: #8c1d18;
+  background: #fceeee;
+}

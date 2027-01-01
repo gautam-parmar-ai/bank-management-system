@@ -5,7 +5,7 @@ import { PageStatus } from '../page-status/page-status';
 @Component({
   imports: [PageStatus],
   selector: 'app-customer-list',
-  styleUrl: './customer-list.css',
+  styleUrl: '../table.css',
   templateUrl: './customer-list.html',
 })
 export class CustomerList {

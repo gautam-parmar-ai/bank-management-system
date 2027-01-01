@@ -5,6 +5,7 @@ import { AdminHome } from './admin-home/admin-home';
 import { CustomerHome } from './customer-home/customer-home';
 import { CustomerList } from './customer-list/customer-list';
 import { EmployeeHome } from './employee-home/employee-home';
+import { EmployeeList } from './employee-list/employee-list';
 import { Register } from './register/register';
 import { roleGuard } from './role.guard';
 
@@ -31,4 +32,10 @@ export const routes: Routes = [
     data: { role: 'EMPLOYEE' },
   },
   { path: 'admin', component: AdminHome, canActivate: [roleGuard], data: { role: 'ADMIN' } },
+  {
+    path: 'admin/employees',
+    component: EmployeeList,
+    canActivate: [roleGuard],
+    data: { role: 'ADMIN' },
+  },
 ];
