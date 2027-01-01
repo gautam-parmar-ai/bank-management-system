@@ -48,15 +48,15 @@ This is a learning project. It uses test data only and is not intended for real 
 |---|---|
 | Backend | Java 21, Spring Boot 4, Spring Data JPA |
 | Security | Spring Security, JWT |
-| Database | H2 (development) |
-| Testing | JUnit 5, Mockito |
+| Database | PostgreSQL 18, Flyway migrations |
+| Testing | JUnit 5, Mockito, H2 in memory |
 | Build | Maven |
 | Frontend | Angular 22, Angular Material, TypeScript |
 | Frontend testing | Vitest |
 
 ## Running the backend
 
-You need Java 21 or later.
+You need Java 21 or later, and Docker.
 
 1. Clone the repository:
 
@@ -75,7 +75,13 @@ You need Java 21 or later.
 
    To get an admin login, also set `ADMIN_PASSWORD` (8 to 72 characters). The application creates the first admin when it starts.
 
-3. Start the application:
+3. Start the database:
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Start the application:
 
    ```bash
    ./mvnw spring-boot:run

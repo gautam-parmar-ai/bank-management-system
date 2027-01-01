@@ -51,7 +51,7 @@ public class FirstAdminCreator implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
 
-        if (!appUserRepository.findByRole(UserRole.ADMIN).isEmpty()) {
+        if (!appUserRepository.findByRoleOrderById(UserRole.ADMIN).isEmpty()) {
             return;
         }
 

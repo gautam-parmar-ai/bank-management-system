@@ -15,7 +15,7 @@ import jakarta.persistence.LockModeType;
 public interface AccountRepository extends JpaRepository<Account, Long> {
 
     boolean existsByAccountNumber(String accountNumber);
-    List<Account> findByCustomer_Id(Long customerId);
+    List<Account> findByCustomer_IdOrderById(Long customerId);
 
     // Finds the account only if it belongs to this customer.
     Optional<Account> findByIdAndCustomer_Id(Long id, Long customerId);

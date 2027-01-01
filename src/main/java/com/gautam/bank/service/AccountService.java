@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -73,7 +74,7 @@ public class AccountService {
 
     public List<Account> getAllAccounts(){
 
-        return accountRepository.findAll();
+        return accountRepository.findAll(Sort.by("id"));
 
     }
 
@@ -100,7 +101,7 @@ public class AccountService {
             throw new ResourceNotFoundException("Customer not found with ID: " + customerId);
         }
 
-        return accountRepository.findByCustomer_Id(customerId);
+        return accountRepository.findByCustomer_IdOrderById(customerId);
     }
 
 

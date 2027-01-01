@@ -45,7 +45,7 @@ public class CustomerPortalService {
 
     public List<OwnAccountResponse> getOwnAccounts(String username) {
 
-        return accountRepository.findByCustomer_Id(findCustomerId(username))
+        return accountRepository.findByCustomer_IdOrderById(findCustomerId(username))
                 .stream()
                 .map(OwnAccountResponse::from)
                 .toList();

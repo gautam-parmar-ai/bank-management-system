@@ -1,6 +1,5 @@
 package com.gautam.bank.security;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -22,19 +21,8 @@ import com.gautam.bank.service.AppUserDetailsService;
 @Configuration
 public class SecurityConfig {
 
-    // True only in development (application-dev.properties)
-    @Value("${spring.h2.console.enabled:false}")
-    private boolean h2ConsoleEnabled;
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationProvider authenticationProvider, JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
-
-        // The console has no login of its own here and shows its pages in frames.
-        if (h2ConsoleEnabled) {
-            http
-                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
-                .authorizeHttpRequests(auth -> auth.requestMatchers("/h2-console/**").permitAll());
-        }
 
         http
           .csrf(csrf -> csrf.disable())

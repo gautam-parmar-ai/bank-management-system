@@ -21,5 +21,5 @@ public interface AppUserRepository extends JpaRepository<AppUser, Long> {
 
     Optional<AppUser> findByCustomer_Id(Long customerId);
 
-    List<AppUser> findByRole(UserRole role);
+    List<AppUser> findByRoleOrderById(UserRole role);
 }

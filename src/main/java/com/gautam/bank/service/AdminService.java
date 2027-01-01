@@ -32,7 +32,7 @@ public class AdminService {
     public List<EmployeeResponse> getAllEmployees() {
 
         List<AppUser> employees =
-                appUserRepository.findByRole(UserRole.EMPLOYEE);
+                appUserRepository.findByRoleOrderById(UserRole.EMPLOYEE);
 
         return employees.stream()
                 .map(this::convertToResponse)

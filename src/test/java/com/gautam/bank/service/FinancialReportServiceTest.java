@@ -107,7 +107,7 @@ class FinancialReportServiceTest {
         when(customer.getFirstName()).thenReturn("Test");
         when(customer.getLastName()).thenReturn("Customer");
 
-        when(accountRepository.findByCustomer_Id(1L))
+        when(accountRepository.findByCustomer_IdOrderById(1L))
                 .thenReturn(List.of(account));
 
         when(account.getId()).thenReturn(1L);
@@ -119,7 +119,7 @@ class FinancialReportServiceTest {
         assertNotNull(result);
 
         verify(customerRepository).findById(1L);
-        verify(accountRepository).findByCustomer_Id(1L);
+        verify(accountRepository).findByCustomer_IdOrderById(1L);
     }
 
     @Test

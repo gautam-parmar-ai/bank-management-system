@@ -38,7 +38,7 @@ class FirstAdminCreatorTest {
     @Test
     void shouldCreateAdminWithHashedPassword() {
 
-        when(appUserRepository.findByRole(UserRole.ADMIN)).thenReturn(List.of());
+        when(appUserRepository.findByRoleOrderById(UserRole.ADMIN)).thenReturn(List.of());
         when(passwordEncoder.encode(PASSWORD)).thenReturn("hashed");
 
         startApplicationWith(PASSWORD);
@@ -54,7 +54,7 @@ class FirstAdminCreatorTest {
     @Test
     void shouldDoNothingWhenAdminAlreadyExists() {
 
-        when(appUserRepository.findByRole(UserRole.ADMIN)).thenReturn(List.of(new AppUser()));
+        when(appUserRepository.findByRoleOrderById(UserRole.ADMIN)).thenReturn(List.of(new AppUser()));
 
         startApplicationWith(PASSWORD);
 
@@ -65,7 +65,7 @@ class FirstAdminCreatorTest {
     @ValueSource(strings = {"", "short"})
     void shouldNotCreateAdminWithoutProperPassword(String password) {
 
-        when(appUserRepository.findByRole(UserRole.ADMIN)).thenReturn(List.of());
+        when(appUserRepository.findByRoleOrderById(UserRole.ADMIN)).thenReturn(List.of());
 
         startApplicationWith(password);
 
@@ -75,7 +75,7 @@ class FirstAdminCreatorTest {
     @Test
     void shouldNotTurnExistingUserIntoAdmin() {
 
-        when(appUserRepository.findByRole(UserRole.ADMIN)).thenReturn(List.of());
+        when(appUserRepository.findByRoleOrderById(UserRole.ADMIN)).thenReturn(List.of());
         when(appUserRepository.existsByUsername("admin")).thenReturn(true);
 
         startApplicationWith(PASSWORD);

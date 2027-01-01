@@ -88,7 +88,7 @@ public class FinancialReportService {
                 ));
 
         List<Account> accounts =
-                accountRepository.findByCustomer_Id(customerId);
+                accountRepository.findByCustomer_IdOrderById(customerId);
 
         BigDecimal totalBalance = BigDecimal.ZERO;
 

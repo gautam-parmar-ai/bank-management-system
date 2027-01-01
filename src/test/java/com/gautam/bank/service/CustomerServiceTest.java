@@ -15,6 +15,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Sort;
 
 import com.gautam.bank.dto.CustomerRequest;
 import com.gautam.bank.exception.DuplicateResourceException;
@@ -130,7 +131,7 @@ class CustomerServiceTest {
 
         List<Customer> customers = List.of(customer1, customer2);
 
-        when(customerRepository.findAll()).thenReturn(customers);
+        when(customerRepository.findAll(Sort.by("id"))).thenReturn(customers);
 
         List<Customer> result = customerService.getAllCustomers();
 
