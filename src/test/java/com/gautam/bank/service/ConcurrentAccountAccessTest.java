@@ -11,6 +11,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -24,15 +25,10 @@ import com.gautam.bank.model.UserRole;
 import com.gautam.bank.repository.AccountRepository;
 import com.gautam.bank.repository.AppUserRepository;
 import com.gautam.bank.repository.CustomerRepository;
+import com.gautam.bank.repository.TransactionRepository;
 
 // Not @Transactional: the other threads couldn't see uncommitted test data.
-@SpringBootTest(properties = {
-    "spring.datasource.url=jdbc:h2:mem:concurrencytestdb",
-    "spring.datasource.driver-class-name=org.h2.Driver",
-    "spring.datasource.username=sa",
-    "spring.datasource.password=",
-    "spring.jpa.hibernate.ddl-auto=create-drop"
-})
+@SpringBootTest
 class ConcurrentAccountAccessTest {
 
     private static final int REQUESTS = 10;
@@ -54,6 +50,18 @@ class ConcurrentAccountAccessTest {
 
     @Autowired
     private CustomerRepository customerRepository;
+
+    @Autowired
+    private TransactionRepository transactionRepository;
+
+    // Nothing is rolled back here, so remove the data other tests shouldn't see.
+    @AfterEach
+    void deleteTestData() {
+        transactionRepository.deleteAll();
+        appUserRepository.deleteAll();
+        accountRepository.deleteAll();
+        customerRepository.deleteAll();
+    }
 
     @Test
     void simultaneousWithdrawalsCannotOverdrawAccount() throws Exception {

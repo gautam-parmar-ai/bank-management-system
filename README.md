@@ -1,5 +1,7 @@
 # Bank Management System
 
+[![CI](https://github.com/gautam-parmar-ai/bank-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/gautam-parmar-ai/bank-management-system/actions/workflows/ci.yml)
+
 > 🚧 **Still in development.** Phases 0–6 are complete: the REST API and the Angular web application. Next come the desktop application and production engineering.
 
 A banking platform built with Java and Spring Boot. It manages customers, accounts, transactions, employees and reports through a secured REST API and an Angular web application.
@@ -50,7 +52,7 @@ This is a learning project. It uses test data only and is not intended for real 
 | Security | Spring Security, JWT |
 | Database | PostgreSQL 18, Flyway migrations |
 | Testing | JUnit 5, Mockito, H2 in memory |
-| Build | Maven, Docker |
+| Build | Maven, Docker, GitHub Actions |
 | Frontend | Angular 22, Angular Material, TypeScript |
 | Frontend testing | Vitest |
 
@@ -126,6 +128,8 @@ Open `http://localhost:4200`.
 cd frontend
 npm test
 ```
+
+GitHub runs all tests on every push, also against PostgreSQL, and then starts the whole application with Docker.
 
 ## Main API endpoints
 

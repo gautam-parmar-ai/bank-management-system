@@ -47,13 +47,7 @@ import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.Filter;
 
 
-@SpringBootTest(properties = {
-    "spring.datasource.url=jdbc:h2:mem:securitytestdb",
-    "spring.datasource.driver-class-name=org.h2.Driver",
-    "spring.datasource.username=sa",
-    "spring.datasource.password=",
-    "spring.jpa.hibernate.ddl-auto=create-drop"
-})
+@SpringBootTest
 @Transactional
 class SecurityAccessTest {
 
