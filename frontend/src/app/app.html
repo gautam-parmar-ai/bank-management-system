@@ -6,4 +6,22 @@
   </header>
 }
 
-<router-outlet />
+<div [class.layout]="authService.currentUser()">
+  @if (authService.currentUser(); as user) {
+    <nav aria-label="Main menu">
+      @for (item of menus[user.role]; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  }
+
+  <div class="content">
+    <router-outlet />
+  </div>
+</div>

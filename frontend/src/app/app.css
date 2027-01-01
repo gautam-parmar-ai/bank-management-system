@@ -16,3 +16,53 @@ header button {
   --mat-button-outlined-label-text-color: white;
   --mat-button-outlined-outline-color: white;
 }
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100dvh - 64px);
+}
+
+.layout .content {
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: white;
+  border-right: 1px solid #d5dedb;
+}
+
+nav a {
+  padding: 0.75rem 1rem;
+  color: #26413b;
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+nav a:hover {
+  background: #eef3f1;
+}
+
+nav a.active {
+  color: white;
+  background: var(--bank-green);
+}
+
+/* Phones: menu across the top */
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  nav {
+    flex-flow: row wrap;
+    border-right: none;
+    border-bottom: 1px solid #d5dedb;
+  }
+}

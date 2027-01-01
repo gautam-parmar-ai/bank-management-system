@@ -3,10 +3,3 @@ html {
   --bank-green: #0f3d34;
   --mat-sys-primary: var(--bank-green);
 }
-
-app-customer-home,
-app-employee-home,
-app-admin-home {
-  display: block;
-  padding: 1.5rem;
-}
