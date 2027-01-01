@@ -26,3 +26,7 @@ th {
 tbody tr {
   border-top: 1px solid #d5dedb;
 }
+
+td a {
+  color: var(--bank-green);
+}

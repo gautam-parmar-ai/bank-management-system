@@ -1,0 +1,116 @@
+<p><a routerLink="/employee/customers">Back to customers</a></p>
+
+<app-page-status [loading]="loading()" [error]="error()" (retry)="load()" />
+
+@if (customer(); as customer) {
+  <h2>{{ customer.firstName }} {{ customer.lastName }}</h2>
+
+  <dl>
+    <div>
+      <dt>Email</dt>
+      <dd>{{ customer.email }}</dd>
+    </div>
+    <div>
+      <dt>Phone</dt>
+      <dd>{{ customer.phoneNumber }}</dd>
+    </div>
+    <div>
+      <dt>Address</dt>
+      <dd>{{ customer.address || '–' }}</dd>
+    </div>
+    <div>
+      <dt>Date of birth</dt>
+      <dd>{{ (customer.dateOfBirth | date: 'd MMM y') || '–' }}</dd>
+    </div>
+  </dl>
+
+  @if (message()) {
+    <p class="success" role="status">{{ message() }}</p>
+  }
+  @if (actionError()) {
+    <p class="error" role="alert">{{ actionError() }}</p>
+  }
+
+  <section>
+    <div class="title-row">
+      <h3>Bank accounts</h3>
+      <div class="buttons">
+        <button
+          matButton="outlined"
+          type="button"
+          [disabled]="saving()"
+          (click)="openAccount('SAVINGS')"
+        >
+          Open savings account
+        </button>
+        <button
+          matButton="outlined"
+          type="button"
+          [disabled]="saving()"
+          (click)="openAccount('CURRENT')"
+        >
+          Open current account
+        </button>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Account number</th>
+            <th scope="col">Type</th>
+            <th scope="col">Status</th>
+            <th scope="col">Opened</th>
+            <th scope="col" class="amount">Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (account of accounts(); track account.id) {
+            <tr>
+              <td>{{ account.accountNumber }}</td>
+              <td>{{ account.accountType | titlecase }}</td>
+              <td>{{ account.status | titlecase }}</td>
+              <td>{{ account.createdAt | date: 'd MMM y' }}</td>
+              <td class="amount">{{ account.balance | number: '1.2-2' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">No accounts yet.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Online login</h3>
+
+    @if (linkedUsername()) {
+      <div class="linked">
+        <p>
+          Linked to <strong>{{ linkedUsername() }}</strong>
+        </p>
+        <button matButton="outlined" type="button" [disabled]="saving()" (click)="unlinkLogin()">
+          Unlink
+        </button>
+      </div>
+    } @else {
+      <p>
+        No login is linked. Check the person's identity first: the linked login can see all of this
+        customer's accounts.
+      </p>
+      <form [formGroup]="loginForm" (ngSubmit)="linkLogin()">
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <input matInput type="text" formControlName="username" autocomplete="off" />
+          <mat-error>Username is required</mat-error>
+        </mat-form-field>
+        <button matButton="filled" type="submit" [disabled]="loginForm.invalid || saving()">
+          Link login
+        </button>
+      </form>
+    }
+  </section>
+}

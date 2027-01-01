@@ -27,4 +27,21 @@ export class CustomerService {
   createCustomer(customer: CustomerRequest) {
     return this.http.post<Customer>('/api/customers', customer);
   }
+
+  getCustomer(id: number) {
+    return this.http.get<Customer>(`/api/employee/customers/${id}`);
+  }
+
+  /** The username is null when no login is linked yet. */
+  getLinkedLogin(id: number) {
+    return this.http.get<{ username: string | null }>(`/api/employee/customers/${id}/login`);
+  }
+
+  linkLogin(id: number, username: string) {
+    return this.http.put<void>(`/api/employee/customers/${id}/login`, { username });
+  }
+
+  unlinkLogin(id: number) {
+    return this.http.delete<void>(`/api/employee/customers/${id}/login`);
+  }
 }

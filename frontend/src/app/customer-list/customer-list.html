@@ -72,7 +72,11 @@
         @for (customer of customers(); track customer.id) {
           <tr>
             <td>{{ customer.id }}</td>
-            <td>{{ customer.firstName }} {{ customer.lastName }}</td>
+            <td>
+              <a [routerLink]="['/employee/customers', customer.id]">
+                {{ customer.firstName }} {{ customer.lastName }}
+              </a>
+            </td>
             <td>{{ customer.email }}</td>
             <td>{{ customer.phoneNumber }}</td>
             <td>{{ customer.address || '–' }}</td>

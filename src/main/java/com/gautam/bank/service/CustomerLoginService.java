@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.gautam.bank.dto.LinkedLoginResponse;
 import com.gautam.bank.exception.BusinessRuleException;
 import com.gautam.bank.exception.DuplicateResourceException;
 import com.gautam.bank.exception.ResourceNotFoundException;
@@ -30,6 +31,20 @@ public class CustomerLoginService {
         this.appUserRepository = appUserRepository;
         this.customerRepository = customerRepository;
         this.auditService = auditService;
+    }
+
+    public LinkedLoginResponse getLinkedLogin(Long customerId) {
+
+        if (!customerRepository.existsById(customerId)) {
+            throw new ResourceNotFoundException(
+                    "Customer not found with ID: " + customerId);
+        }
+
+        String username = appUserRepository.findByCustomer_Id(customerId)
+                .map(AppUser::getUsername)
+                .orElse(null);
+
+        return new LinkedLoginResponse(username);
     }
 
     @Transactional

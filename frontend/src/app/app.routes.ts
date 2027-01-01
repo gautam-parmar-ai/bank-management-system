@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Login } from './login/login';
 
 import { AdminHome } from './admin-home/admin-home';
+import { CustomerDetail } from './customer-detail/customer-detail';
 import { CustomerHome } from './customer-home/customer-home';
 import { CustomerList } from './customer-list/customer-list';
 import { EmployeeHome } from './employee-home/employee-home';
@@ -28,6 +29,12 @@ export const routes: Routes = [
   {
     path: 'employee/customers',
     component: CustomerList,
+    canActivate: [roleGuard],
+    data: { role: 'EMPLOYEE' },
+  },
+  {
+    path: 'employee/customers/:id',
+    component: CustomerDetail,
     canActivate: [roleGuard],
     data: { role: 'EMPLOYEE' },
   },

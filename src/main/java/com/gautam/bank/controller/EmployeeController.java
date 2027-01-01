@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gautam.bank.dto.CustomerRequest;
 import com.gautam.bank.dto.LinkLoginRequest;
+import com.gautam.bank.dto.LinkedLoginResponse;
 import com.gautam.bank.model.Customer;
 import com.gautam.bank.service.CustomerLoginService;
 import com.gautam.bank.service.CustomerService;
@@ -63,6 +64,11 @@ public class EmployeeController {
         customerService.deleteCustomer(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/customers/{id}/login")
+    public LinkedLoginResponse getLinkedLogin(@PathVariable("id") Long id) {
+        return customerLoginService.getLinkedLogin(id);
     }
 
     // Gives a customer login access to this customer's accounts.

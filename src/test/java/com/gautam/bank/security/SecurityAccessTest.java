@@ -248,6 +248,22 @@ class SecurityAccessTest {
     }
 
     @Test
+    void employeeCanSeeWhichLoginIsLinked() throws Exception {
+
+        String url = "/api/employee/customers/" + bobCustomer.getId() + "/login";
+
+        mockMvc.perform(get(url).header("Authorization", bearer("employee")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.username").isEmpty());
+
+        link("employee", "bob").andExpect(status().isNoContent());
+
+        mockMvc.perform(get(url).header("Authorization", bearer("employee")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.username").value("bob"));
+    }
+
+    @Test
     void customerCannotLinkLogins() throws Exception {
         link("bob", "bob").andExpect(status().isForbidden());
     }

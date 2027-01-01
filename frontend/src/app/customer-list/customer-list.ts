@@ -4,12 +4,20 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { RouterLink } from '@angular/router';
 import { toErrorMessage } from '../api-error';
 import { Customer, CustomerService } from '../customer.service';
 import { PageStatus } from '../page-status/page-status';
 
 @Component({
-  imports: [PageStatus, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [
+    PageStatus,
+    ReactiveFormsModule,
+    RouterLink,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   selector: 'app-customer-list',
   styleUrls: ['../table.css', '../form-page.css'],
   templateUrl: './customer-list.html',
