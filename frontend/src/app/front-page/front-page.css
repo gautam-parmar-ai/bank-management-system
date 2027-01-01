@@ -46,49 +46,12 @@ h1 {
   opacity: 0.8;
 }
 
-/* Right side: the form */
+/* Right side: whatever the page puts inside <app-front-page> */
 .panel {
   display: grid;
   place-items: center;
   padding: 2rem;
   background: white;
-}
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  width: 100%;
-  max-width: 360px;
-}
-
-h2 {
-  margin: 0 0 1rem;
-  font-size: 1.75rem;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-button[type='submit'] {
-  height: 3rem;
-}
-
-button[matSuffix] {
-  margin-right: 0.5rem;
-}
-
-.error {
-  margin: 0 0 0.5rem;
-  color: #b3261e;
-}
-
-.status {
-  margin: 1rem 0 0;
-  color: #44615a;
-}
-
-.status.offline {
-  color: #b3261e;
 }
 
 /* Phones: brand on top, form below */

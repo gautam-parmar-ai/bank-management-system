@@ -4,14 +4,22 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../auth.service';
+import { FrontPage } from '../front-page/front-page';
 import { HealthService } from '../health.service';
 
 @Component({
-  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [
+    FrontPage,
+    ReactiveFormsModule,
+    RouterLink,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
   selector: 'app-login',
-  styleUrl: './login.css',
+  styleUrl: '../front-page/front-page-form.css',
   templateUrl: './login.html',
 })
 export class Login {
@@ -19,6 +27,10 @@ export class Login {
   private readonly authService = inject(AuthService);
   private readonly healthService = inject(HealthService);
   private readonly router = inject(Router);
+
+  // True when the sign-up page sent us here with ?registered=true
+  protected readonly justRegistered =
+    inject(ActivatedRoute).snapshot.queryParamMap.has('registered');
 
   protected readonly errorMessage = signal('');
   protected readonly loading = signal(false);

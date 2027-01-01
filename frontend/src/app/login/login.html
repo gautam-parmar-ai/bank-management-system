@@ -1,43 +1,41 @@
-<main class="page">
-  <section class="brand">
-    <h1>Bank Management System</h1>
-    <p class="tagline">Customers, accounts and transactions in one place.</p>
-    <p class="author">Built by Gautam Parmar</p>
-  </section>
+<app-front-page>
+  <form [formGroup]="form" (ngSubmit)="login()">
+    <h2>Log in</h2>
 
-  <section class="panel">
-    <form [formGroup]="form" (ngSubmit)="login()">
-      <h2>Log in</h2>
+    @if (justRegistered) {
+      <p class="success" role="status">Account created. You can log in now.</p>
+    }
 
-      <mat-form-field appearance="outline">
-        <mat-label>Username</mat-label>
-        <input matInput type="text" formControlName="username" autocomplete="username" />
-      </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Username</mat-label>
+      <input matInput type="text" formControlName="username" autocomplete="username" />
+    </mat-form-field>
 
-      <mat-form-field appearance="outline">
-        <mat-label>Password</mat-label>
-        <input
-          matInput
-          [type]="showPassword() ? 'text' : 'password'"
-          formControlName="password"
-          autocomplete="current-password"
-        />
-        <button matButton matSuffix type="button" (click)="togglePassword()">
-          {{ showPassword() ? 'Hide' : 'Show' }}
-        </button>
-      </mat-form-field>
-
-      @if (errorMessage()) {
-        <p class="error" role="alert">{{ errorMessage() }}</p>
-      }
-
-      <button matButton="filled" type="submit" [disabled]="form.invalid || loading()">
-        {{ loading() ? 'Logging in...' : 'Log in' }}
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        [type]="showPassword() ? 'text' : 'password'"
+        formControlName="password"
+        autocomplete="current-password"
+      />
+      <button matButton matSuffix type="button" (click)="togglePassword()">
+        {{ showPassword() ? 'Hide' : 'Show' }}
       </button>
+    </mat-form-field>
 
-      <p class="status" [class.offline]="serverStatus() === 'offline'">
-        Bank server: {{ serverStatus() }}
-      </p>
-    </form>
-  </section>
-</main>
+    @if (errorMessage()) {
+      <p class="error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <button matButton="filled" type="submit" [disabled]="form.invalid || loading()">
+      {{ loading() ? 'Logging in...' : 'Log in' }}
+    </button>
+
+    <p>New here? <a routerLink="/register">Create an account</a></p>
+
+    <p class="status" [class.offline]="serverStatus() === 'offline'">
+      Bank server: {{ serverStatus() }}
+    </p>
+  </form>
+</app-front-page>

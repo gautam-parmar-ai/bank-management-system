@@ -5,11 +5,13 @@ import { AdminHome } from './admin-home/admin-home';
 import { CustomerHome } from './customer-home/customer-home';
 import { CustomerList } from './customer-list/customer-list';
 import { EmployeeHome } from './employee-home/employee-home';
+import { Register } from './register/register';
 import { roleGuard } from './role.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login },
+  { path: 'register', component: Register },
   {
     path: 'customer',
     component: CustomerHome,

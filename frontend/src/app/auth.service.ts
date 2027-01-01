@@ -24,6 +24,14 @@ export class AuthService {
       .pipe(tap((user) => this.saveUser(user)));
   }
 
+  register(username: string, email: string, password: string) {
+    return this.http.post(
+      '/api/auth/register',
+      { username, email, password },
+      { responseType: 'text' }, // the backend answers with plain text, not JSON
+    );
+  }
+
   logout() {
     sessionStorage.removeItem(STORAGE_KEY);
     this.currentUser.set(null);

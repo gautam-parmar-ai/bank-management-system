@@ -1,0 +1,49 @@
+/* Shared by the login and sign-up forms */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+button[type='submit'] {
+  height: 3rem;
+}
+
+button[matSuffix] {
+  margin-right: 0.5rem;
+}
+
+.error {
+  margin: 0 0 0.5rem;
+  color: #b3261e;
+}
+
+.status {
+  margin: 1rem 0 0;
+  color: #44615a;
+}
+
+.status.offline {
+  color: #b3261e;
+}
+
+.success {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  color: #0f3d34;
+  background: #e3efeb;
+  border-radius: 0.5rem;
+}
+
+a {
+  color: var(--bank-green);
+}
