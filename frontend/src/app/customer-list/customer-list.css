@@ -1,0 +1,27 @@
+.table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #d5dedb;
+  border-radius: 0.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: #44615a;
+  font-weight: 500;
+}
+
+tbody tr {
+  border-top: 1px solid #d5dedb;
+}
