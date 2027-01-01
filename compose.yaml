@@ -1,4 +1,11 @@
-# The development database. Start: docker compose up -d   Stop: docker compose down
+# Development: only the database
+#   docker compose up -d
+#
+# The whole bank at http://localhost:8000
+#   docker compose --profile app up -d --build
+#
+# Stop everything (your data is kept)
+#   docker compose --profile app down
 services:
   database:
     image: postgres:18
@@ -15,6 +22,42 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  backend:
+    profiles: ["app"]
+    build: .
+    environment:
+      DATABASE_URL: jdbc:postgresql://database:5432/bank
+      DATABASE_USERNAME: bank
+      DATABASE_PASSWORD: local-development-only
+      # These come from your .env file
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the .env file}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    depends_on:
+      database:
+        condition: service_healthy
+    # Asks the backend's own health page whether it is ready
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - exec 3<>/dev/tcp/localhost/8080 && printf 'GET /api/health HTTP/1.0\r\n\r\n' >&3 && grep -q '"up"' <&3
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # No ports: the backend is reachable only through the website
+
+  website:
+    profiles: ["app"]
+    build: frontend
+    ports:
+      - "127.0.0.1:8000:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
 
 # Keeps the data when the container is stopped or removed
 volumes:

@@ -1,0 +1,4 @@
+# Only the files listed with ! are sent to Docker. Secrets and local data stay out.
+*
+!pom.xml
+!src

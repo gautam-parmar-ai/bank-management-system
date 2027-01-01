@@ -50,11 +50,26 @@ This is a learning project. It uses test data only and is not intended for real 
 | Security | Spring Security, JWT |
 | Database | PostgreSQL 18, Flyway migrations |
 | Testing | JUnit 5, Mockito, H2 in memory |
-| Build | Maven |
+| Build | Maven, Docker |
 | Frontend | Angular 22, Angular Material, TypeScript |
 | Frontend testing | Vitest |
 
-## Running the backend
+## Running everything with Docker
+
+The quickest way to try the project. You only need Docker.
+
+1. Clone the repository and create your `.env` file, as in steps 1 and 2 below.
+2. Start the database, backend and website:
+
+   ```bash
+   docker compose --profile app up -d --build
+   ```
+
+3. Open `http://localhost:8000`.
+
+To stop it, run `docker compose --profile app down`. Your data is kept.
+
+## Running the backend for development
 
 You need Java 21 or later, and Docker.
 
