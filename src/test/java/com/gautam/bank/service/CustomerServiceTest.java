@@ -17,6 +17,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.gautam.bank.dto.CustomerRequest;
+import com.gautam.bank.exception.DuplicateResourceException;
 import com.gautam.bank.exception.ResourceNotFoundException;
 import com.gautam.bank.model.Customer;
 import com.gautam.bank.repository.CustomerRepository;
@@ -82,6 +83,40 @@ class CustomerServiceTest {
 
         verify(auditService, never())
                 .logAction(any(String.class), any(String.class));
+    }
+
+    @Test
+    void shouldNotRegisterCustomerWithExistingEmail() {
+
+        when(customerRepository.existsByEmail("gautam@example.com"))
+                .thenReturn(true);
+
+        CustomerRequest request = createCustomerRequest();
+
+        assertThrows(
+                DuplicateResourceException.class,
+                () -> customerService.registerCustomer(request)
+        );
+
+        verify(customerRepository, never()).save(any(Customer.class));
+    }
+
+    @Test
+    void shouldNotUpdateCustomerToAnotherCustomersEmail() {
+
+        when(customerRepository.findById(1L))
+                .thenReturn(Optional.of(new Customer("John", "Doe", "john@example.com")));
+        when(customerRepository.existsByEmail("gautam@example.com"))
+                .thenReturn(true);
+
+        CustomerRequest request = createCustomerRequest();
+
+        assertThrows(
+                DuplicateResourceException.class,
+                () -> customerService.updateCustomer(1L, request)
+        );
+
+        verify(customerRepository, never()).save(any(Customer.class));
     }
 
     @Test

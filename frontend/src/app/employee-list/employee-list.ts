@@ -11,7 +11,7 @@ import { PageStatus } from '../page-status/page-status';
 @Component({
   imports: [PageStatus, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
   selector: 'app-employee-list',
-  styleUrls: ['../table.css', './employee-list.css'],
+  styleUrls: ['../table.css', '../form-page.css'],
   templateUrl: './employee-list.html',
 })
 export class EmployeeList {

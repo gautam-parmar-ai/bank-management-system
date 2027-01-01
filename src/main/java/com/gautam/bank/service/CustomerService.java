@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.gautam.bank.dto.CustomerRequest;
+import com.gautam.bank.exception.DuplicateResourceException;
 import com.gautam.bank.exception.ResourceNotFoundException;
 import com.gautam.bank.model.Customer;
 import com.gautam.bank.repository.CustomerRepository;
@@ -31,6 +32,10 @@ public class CustomerService {
     public Customer registerCustomer(CustomerRequest request) {
 
         logger.debug("Customer registration method started");
+
+        if (customerRepository.existsByEmail(request.getEmail())) {
+            throw new DuplicateResourceException("Email already exists");
+        }
 
         Customer customer = new Customer(
                 request.getFirstName(),
@@ -77,6 +82,12 @@ public class CustomerService {
                         new ResourceNotFoundException(
                                 "Customer not found with ID: " + id
                         ));
+
+        if (!customer.getEmail().equals(request.getEmail())
+                && customerRepository.existsByEmail(request.getEmail())) {
+
+            throw new DuplicateResourceException("Email already exists");
+        }
 
         customer.setFirstName(request.getFirstName());
         customer.setLastName(request.getLastName());

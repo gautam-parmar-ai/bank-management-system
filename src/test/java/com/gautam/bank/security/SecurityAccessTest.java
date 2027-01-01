@@ -360,6 +360,18 @@ class SecurityAccessTest {
                 .andExpect(jsonPath("$.message", containsString("Password")));
     }
 
+    @Test
+    void employeeCannotSaveCustomerWithoutName() throws Exception {
+        mockMvc.perform(put("/api/employee/customers/" + bobCustomer.getId())
+                        .header("Authorization", bearer("employee"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"firstName\": \"\", \"lastName\": \"Test\","
+                                + " \"email\": \"bob@customer.example.com\","
+                                + " \"phoneNumber\": \"0000000000\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("First name is required"));
+    }
+
     // ---------- Helpers ----------
 
     private ResultActions link(

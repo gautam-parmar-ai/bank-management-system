@@ -1,3 +1,4 @@
+/* Shared by every page with a title button, a form and messages */
 .title-row {
   display: flex;
   flex-wrap: wrap;

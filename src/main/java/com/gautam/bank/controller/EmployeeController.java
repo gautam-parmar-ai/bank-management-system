@@ -52,7 +52,7 @@ public class EmployeeController {
     @PutMapping("/customers/{id}")
     public Customer updateCustomer(
             @PathVariable Long id,
-            @RequestBody CustomerRequest request) {
+            @Valid @RequestBody CustomerRequest request) {
 
         return customerService.updateCustomer(id, request);
     }
