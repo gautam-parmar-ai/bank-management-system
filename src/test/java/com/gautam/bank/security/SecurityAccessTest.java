@@ -344,6 +344,21 @@ class SecurityAccessTest {
         link("employee", "bob2").andExpect(status().isConflict());
     }
 
+    // ---------- Public and closed endpoints ----------
+
+    @Test
+    void healthCheckNeedsNoLogin() throws Exception {
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("up"));
+    }
+
+    @Test
+    void databaseConsoleIsClosedOutsideDevelopment() throws Exception {
+        mockMvc.perform(get("/h2-console"))
+                .andExpect(status().isUnauthorized());
+    }
+
     // ---------- Tokens ----------
 
     @Test

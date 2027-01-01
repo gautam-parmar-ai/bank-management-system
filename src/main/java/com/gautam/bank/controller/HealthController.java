@@ -18,10 +18,4 @@ public class HealthController {
 
         return response;
     }
-    
-    @GetMapping("/api/test-error")
-    public String testError() {
-        throw new RuntimeException("This is a test error");
-    }
-    
 }

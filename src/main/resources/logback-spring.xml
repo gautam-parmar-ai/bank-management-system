@@ -35,13 +35,20 @@
 
     </appender>
 
-    <!-- Our application logging level -->
-    <logger name="com.gautam.bank" level="DEBUG"/>
+    <!-- Development: more detail, and a copy in the logs folder -->
+    <springProfile name="dev">
+        <logger name="com.gautam.bank" level="DEBUG"/>
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="FILE"/>
+        </root>
+    </springProfile>
 
-    <!-- Default logging level -->
-    <root level="INFO">
-        <appender-ref ref="CONSOLE"/>
-        <appender-ref ref="FILE"/>
-    </root>
+    <!-- Everywhere else: only the console, where servers and containers collect logs -->
+    <springProfile name="!dev">
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+    </springProfile>
 
 </configuration>
