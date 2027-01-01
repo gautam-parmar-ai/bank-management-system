@@ -64,6 +64,8 @@ You need Java 21 or later.
 
    Open `.env` and replace the placeholder with your own random secret of at least 32 characters. You can generate one with `openssl rand -hex 32`.
 
+   To get an admin login, also set `ADMIN_PASSWORD` (8 to 72 characters). The application creates the first admin when it starts.
+
 3. Start the application:
 
    ```bash
