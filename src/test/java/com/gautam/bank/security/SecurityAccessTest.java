@@ -404,6 +404,19 @@ class SecurityAccessTest {
     }
 
     @Test
+    void passwordGuessingIsStopped() throws Exception {
+
+        createUser("guessed", UserRole.CUSTOMER, null);
+
+        for (int i = 0; i < 5; i++) {
+            login("guessed", "wrong-password").andExpect(status().isUnauthorized());
+        }
+
+        // Even the correct password has to wait now
+        login("guessed", PASSWORD).andExpect(status().isTooManyRequests());
+    }
+
+    @Test
     void duplicateUsernameIsConflict() throws Exception {
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)

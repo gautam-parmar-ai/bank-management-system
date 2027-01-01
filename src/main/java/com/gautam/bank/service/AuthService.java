@@ -3,6 +3,7 @@ package com.gautam.bank.service;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +16,7 @@ import com.gautam.bank.model.AppUser;
 import com.gautam.bank.model.UserRole;
 import com.gautam.bank.repository.AppUserRepository;
 import com.gautam.bank.security.JwtService;
+import com.gautam.bank.security.LoginAttemptService;
 
 @Service
 public class AuthService {
@@ -24,19 +26,22 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final AuditService auditService;
+    private final LoginAttemptService loginAttemptService;
 
     public AuthService(
             AppUserRepository appUserRepository,
             PasswordEncoder passwordEncoder,
             AuthenticationManager authenticationManager,
             JwtService jwtService,
-            AuditService auditService) {
+            AuditService auditService,
+            LoginAttemptService loginAttemptService) {
 
         this.appUserRepository = appUserRepository;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.auditService = auditService;
+        this.loginAttemptService = loginAttemptService;
     }
 
     public void register(RegisterRequest request) {
@@ -95,15 +100,32 @@ public class AuthService {
         );
     }
 
+    private Authentication checkPassword(LoginRequest request) {
+
+        loginAttemptService.checkAllowed(request.getUsername());
+
+        try {
+            Authentication authentication =
+                    authenticationManager.authenticate(
+                            new UsernamePasswordAuthenticationToken(
+                                    request.getUsername(),
+                                    request.getPassword()
+                            )
+                    );
+
+            loginAttemptService.recordSuccess(request.getUsername());
+
+            return authentication;
+
+        } catch (AuthenticationException exception) {
+            loginAttemptService.recordFailure(request.getUsername());
+            throw exception;
+        }
+    }
+
     public LoginResponse login(LoginRequest request) {
 
-        Authentication authentication =
-                authenticationManager.authenticate(
-                        new UsernamePasswordAuthenticationToken(
-                                request.getUsername(),
-                                request.getPassword()
-                        )
-                );
+        Authentication authentication = checkPassword(request);
 
         AppUser appUser = appUserRepository.findByUsername(authentication.getName())
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));

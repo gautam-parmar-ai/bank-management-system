@@ -1,0 +1,43 @@
+# The backend for Vercel. Like Dockerfile, but tuned to start quickly, because
+# Vercel stops the backend when nobody uses it and starts it again on the next visit.
+
+# --- Step 1: build the application and unpack it ---
+FROM maven:3-eclipse-temurin-21 AS build
+WORKDIR /app
+COPY pom.xml .
+COPY src src
+RUN mvn --batch-mode package -DskipTests \
+    && cp target/bank-management-system-*.jar app.jar \
+    && java -Djarmode=tools -jar app.jar extract --destination extracted
+
+# --- Step 2: run it ---
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /app/extracted ./
+
+# Simpler memory and compiler settings: slower for huge loads, faster to start
+ENV JAVA_TOOL_OPTIONS="-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:MaxRAMPercentage=60"
+
+# Practice run: start once without a database and save the loaded classes in app.jsa,
+# so that real starts can skip that work. If it fails, the app still works, only slower.
+RUN DATABASE_URL=jdbc:postgresql://unused/unused DATABASE_USERNAME=unused DATABASE_PASSWORD=unused \
+    JWT_SECRET=only-for-the-practice-run-0123456789abcdef \
+    java -XX:ArchiveClassesAtExit=app.jsa \
+      -Dspring.context.exit=onRefresh \
+      -Dspring.flyway.enabled=false \
+      -Dspring.jpa.hibernate.ddl-auto=none \
+      -Dspring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect \
+      -Dspring.jpa.properties.hibernate.boot.allow_jdbc_metadata_access=false \
+      -jar app.jar \
+    || echo "The practice run failed. Starting will take longer."
+
+# GitHub already checks the tables on every push, so skip that here.
+# Few connections, and none kept open while idle, so the free database can sleep too.
+ENV SPRING_JPA_HIBERNATE_DDL_AUTO=none \
+    SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=5 \
+    SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE=0
+
+RUN useradd --system --no-create-home bank
+USER bank
+EXPOSE 8080
+ENTRYPOINT ["java", "-XX:SharedArchiveFile=app.jsa", "-jar", "app.jar"]

@@ -74,6 +74,13 @@ public class GlobalExceptionHandler {
                 return buildError(HttpStatus.UNAUTHORIZED, "Invalid username or password", request);
         }
 
+        @ExceptionHandler(TooManyLoginAttemptsException.class)
+        public ResponseEntity<ApiError> handleTooManyLoginAttempts(
+            TooManyLoginAttemptsException exception, HttpServletRequest request) {
+
+                return buildError(HttpStatus.TOO_MANY_REQUESTS, exception.getMessage(), request);
+        }
+
         @ExceptionHandler(DuplicateResourceException.class)
         public ResponseEntity<ApiError> handleDuplicateResource(
             DuplicateResourceException exception, HttpServletRequest request) {

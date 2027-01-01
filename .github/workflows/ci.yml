@@ -85,6 +85,11 @@ jobs:
           curl --fail --silent --show-error http://localhost:8000/api/auth/login \
             --json "{\"username\": \"$ADMIN_USERNAME\", \"password\": \"$ADMIN_PASSWORD\"}" \
             | grep --only-matching '"role":"ADMIN"'
+      - name: Build the version for Vercel
+        run: |
+          docker build --file Dockerfile.vercel --tag bank-vercel .
+          # Fails if the practice run did not save its file
+          docker run --rm --entrypoint ls bank-vercel -lh app.jsa
       - name: Show the logs if something failed
         if: failure()
         run: docker compose --profile app logs --tail 100

@@ -46,6 +46,15 @@ h1 {
   opacity: 0.8;
 }
 
+.notice {
+  max-width: 28em;
+  margin: 0.75rem 0 0;
+  padding-left: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border-left: 2px solid white;
+}
+
 /* Right side: whatever the page puts inside <app-front-page> */
 .panel {
   display: grid;

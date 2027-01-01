@@ -34,8 +34,18 @@
 
     <p>New here? <a routerLink="/register">Create an account</a></p>
 
-    <p class="status" [class.offline]="serverStatus() === 'offline'">
-      Bank server: {{ serverStatus() }}
+    <p class="status" role="status" [class.offline]="serverStatus() === 'offline'">
+      @switch (serverStatus()) {
+        @case ('checking') {
+          Connecting to the bank server. After a quiet period, this can take up to 30 seconds.
+        }
+        @case ('online') {
+          Bank server: online
+        }
+        @case ('offline') {
+          The bank server isn't answering. Please reload the page in a minute.
+        }
+      }
     </p>
   </form>
 </app-front-page>

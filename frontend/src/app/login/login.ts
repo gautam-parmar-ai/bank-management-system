@@ -5,6 +5,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { retry } from 'rxjs';
+import { toErrorMessage } from '../api-error';
 import { AuthService } from '../auth.service';
 import { FrontPage } from '../front-page/front-page';
 import { HealthService } from '../health.service';
@@ -43,10 +45,14 @@ export class Login {
   });
 
   constructor() {
-    this.healthService.getHealth().subscribe({
-      next: () => this.serverStatus.set('online'),
-      error: () => this.serverStatus.set('offline'),
-    });
+    // The hosted server sleeps when nobody uses it. Asking for its health wakes it up.
+    this.healthService
+      .getHealth()
+      .pipe(retry({ count: 3, delay: 3000 }))
+      .subscribe({
+        next: () => this.serverStatus.set('online'),
+        error: () => this.serverStatus.set('offline'),
+      });
   }
 
   protected togglePassword() {
@@ -65,7 +71,7 @@ export class Login {
         if (error.status === 401) {
           this.errorMessage.set('Invalid username or password');
         } else {
-          this.errorMessage.set('Something went wrong. Is the bank server running?');
+          this.errorMessage.set(toErrorMessage(error));
         }
       },
     });
